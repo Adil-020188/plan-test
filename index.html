@@ -125,7 +125,7 @@
             <dd id="month-complete-days">0</dd>
           </div>
         </dl>
-        <div class="month-day-list" id="month-day-list" aria-live="polite"></div>
+        <div class="month-day-list" id="month-day-list"></div>
       </section>
 
       <section class="panel import-panel analytics-import-panel" aria-labelledby="import-title">
@@ -152,8 +152,8 @@
           Выберите файл .xlsx для проверки.
         </p>
 
-        <div class="import-result" id="import-result" aria-live="polite" hidden>
-          <p class="import-status" id="import-status"></p>
+        <div class="import-result" id="import-result" hidden>
+          <p class="import-status" id="import-status" role="status" aria-live="polite"></p>
           <dl class="import-summary">
             <div>
               <dt>Файл</dt>
@@ -206,12 +206,12 @@
             <p class="tariff-date" id="previous-tariff-date">—</p>
             <label class="field-group" for="previous-tariff-without-vat">
               <span>Тариф без НДС, ₸/кВт*ч</span>
-              <input id="previous-tariff-without-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-period="previous" data-tariff="withoutVat">
+              <input id="previous-tariff-without-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-period="previous" data-tariff="withoutVat" aria-describedby="previous-tariff-without-vat-error" aria-errormessage="previous-tariff-without-vat-error">
               <small class="input-error" id="previous-tariff-without-vat-error"></small>
             </label>
             <label class="field-group" for="previous-vat">
               <span>НДС, %</span>
-              <input id="previous-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="16" data-period="previous" data-tariff="vat">
+              <input id="previous-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="16" data-period="previous" data-tariff="vat" aria-describedby="previous-vat-error" aria-errormessage="previous-vat-error">
               <small class="input-error" id="previous-vat-error"></small>
             </label>
             <dl class="tariff-results" data-period="previous" aria-label="Расчёт предыдущего месяца">
@@ -239,12 +239,12 @@
             <p class="tariff-date" id="current-tariff-date">—</p>
             <label class="field-group" for="current-tariff-without-vat">
               <span>Тариф без НДС, ₸/кВт*ч</span>
-              <input id="current-tariff-without-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-period="current" data-tariff="withoutVat">
+              <input id="current-tariff-without-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-period="current" data-tariff="withoutVat" aria-describedby="current-tariff-without-vat-error" aria-errormessage="current-tariff-without-vat-error">
               <small class="input-error" id="current-tariff-without-vat-error"></small>
             </label>
             <label class="field-group" for="current-vat">
               <span>НДС, %</span>
-              <input id="current-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="16" data-period="current" data-tariff="vat">
+              <input id="current-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="16" data-period="current" data-tariff="vat" aria-describedby="current-vat-error" aria-errormessage="current-vat-error">
               <small class="input-error" id="current-vat-error"></small>
             </label>
             <dl class="tariff-results" data-period="current" aria-label="Расчёт текущего месяца">
@@ -302,7 +302,7 @@
         <p class="forecast-result-message" id="forecast-result-message" role="status" aria-live="polite">
           Нажмите «Рассчитать прогноз», чтобы получить почасовые объёмы на двое суток.
         </p>
-        <div class="forecast-results" id="forecast-results" aria-live="polite" hidden></div>
+        <div class="forecast-results" id="forecast-results" hidden></div>
       </section>
 
       <section class="panel clear-panel analytics-clear-panel" aria-labelledby="clear-title">
@@ -321,7 +321,7 @@
             <div class="clear-controls">
               <label class="field-group" for="clear-date">
                 <span>Дата</span>
-                <input id="clear-date" type="date">
+                <input id="clear-date" type="date" aria-describedby="clear-date-error" aria-errormessage="clear-date-error">
                 <small class="input-error" id="clear-date-error"></small>
               </label>
               <button class="danger-button" id="clear-date-button" type="button">Очистить дату</button>
@@ -335,7 +335,7 @@
             <div class="clear-controls">
               <label class="field-group" for="clear-month-scope">
                 <span>Месяц</span>
-                <select id="clear-month-scope">
+                <select id="clear-month-scope" aria-describedby="clear-month-error" aria-errormessage="clear-month-error">
                   <option value="current">Выбранный месяц</option>
                   <option value="previous">Предыдущий месяц</option>
                 </select>

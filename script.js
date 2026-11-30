@@ -437,7 +437,7 @@
     const percent = summary.previousTotal > 0 ? (difference / summary.previousTotal) * 100 : null;
     elements.monthPreviousTotal.textContent = formatNumber(summary.previousTotal, DISPLAY_VOLUME_DECIMALS);
     elements.monthCurrentTotal.textContent = formatNumber(summary.currentTotal, DISPLAY_VOLUME_DECIMALS);
-    elements.monthDifferenceTotal.textContent = formatNumber(difference, DISPLAY_VOLUME_DECIMALS);
+    elements.monthDifferenceTotal.textContent = formatSignedNumber(difference, DISPLAY_VOLUME_DECIMALS);
     elements.monthPercentTotal.textContent = percent === null ? "—" : formatNumber(percent, 2) + "%";
     elements.monthCompleteDays.textContent = summary.completeDays + " из " + summary.dayCount;
     setDifferenceStyle(elements.monthDifferenceTotal, difference);
@@ -526,7 +526,7 @@
 
     setDayMetric(card, "previous-total", previous.hasData ? formatNumber(previous.total, DISPLAY_VOLUME_DECIMALS) : "—", null);
     setDayMetric(card, "current-total", current.hasData ? formatNumber(current.total, DISPLAY_VOLUME_DECIMALS) : "—", null);
-    setDayMetric(card, "difference", difference === null ? "—" : formatNumber(difference, DISPLAY_VOLUME_DECIMALS), difference);
+    setDayMetric(card, "difference", difference === null ? "—" : formatSignedNumber(difference, DISPLAY_VOLUME_DECIMALS), difference);
     setDayMetric(card, "percent", percent === null ? "—" : formatNumber(percent, 2) + "%", percent);
     setDayMetric(card, "filled", current.filled + " из " + HOUR_COUNT, null);
   }
@@ -998,8 +998,10 @@
     }
 
     const input = document.createElement("input");
+    const error = document.createElement("small");
     const stored = getStoredVolume(recordDate, hour);
     const periodLabel = period === "previous" ? "предыдущего" : "текущего";
+    const errorId = "volume-error-" + recordDate + "-" + hour;
     input.className = "volume-input";
     input.type = "text";
     input.inputMode = "decimal";
@@ -1011,9 +1013,14 @@
     input.dataset.previousDate = previousDate || "";
     input.dataset.hour = String(hour);
     input.setAttribute("aria-label", "Объём " + periodLabel + " месяца за " + time + ", кВт*ч");
+    input.setAttribute("aria-describedby", errorId);
+    input.setAttribute("aria-errormessage", errorId);
     input.addEventListener("input", handleMonthVolumeInput);
     input.addEventListener("blur", handleMonthVolumeBlur);
+    error.className = "input-error volume-input-error";
+    error.id = errorId;
     cell.appendChild(input);
+    cell.appendChild(error);
     return cell;
   }
 
@@ -1026,10 +1033,10 @@
     const body = document.createElement("tbody");
     const headings = [
       { title: "Час", date: null, className: "hour-column" },
-      { title: "Предыдущий", date: previousDate },
-      { title: "Текущий", date: currentDate },
-      { title: "Разница", date: null },
-      { title: "Разница, %", date: null }
+      { title: "Предыдущий, кВт*ч", date: previousDate, showDate: true },
+      { title: "Текущий, кВт*ч", date: currentDate, showDate: true },
+      { title: "Разница, кВт*ч", date: null },
+      { title: "Изменение, %", date: null }
     ];
 
     scroll.className = "table-scroll day-table-scroll";
@@ -1045,7 +1052,7 @@
       const title = document.createElement("span");
       title.textContent = heading.title;
       cell.appendChild(title);
-      if (heading.title === "Предыдущий" || heading.title === "Текущий") {
+      if (heading.showDate) {
         const small = document.createElement("small");
         small.textContent = heading.date ? formatDate(heading.date) : "—";
         cell.appendChild(small);
@@ -1107,7 +1114,7 @@
 
     const difference = (current === null ? 0 : current) - (previous === null ? 0 : previous);
     const percent = previous !== null && previous > 0 ? (difference / previous) * 100 : null;
-    differenceCell.textContent = formatNumber(difference, DISPLAY_VOLUME_DECIMALS);
+    differenceCell.textContent = formatSignedNumber(difference, DISPLAY_VOLUME_DECIMALS);
     percentCell.textContent = percent === null ? "—" : formatNumber(percent, 2) + "%";
     setDifferenceStyle(differenceCell, difference);
     setDifferenceStyle(percentCell, percent === null ? null : percent);
@@ -1115,14 +1122,19 @@
 
   function handleMonthVolumeInput(event) {
     const input = event.currentTarget;
+    const error = input.parentElement.querySelector(".volume-input-error");
     const trimmed = input.value.trim();
     const parsed = trimmed === "" ? null : parseVolume(trimmed);
     const isInvalid = trimmed !== "" && parsed === null;
-    input.setAttribute("aria-invalid", String(isInvalid));
 
     if (isInvalid) {
+      input.setAttribute("aria-invalid", "true");
+      error.textContent = "Введите 0 или положительное число";
       return;
     }
+
+    input.removeAttribute("aria-invalid");
+    error.textContent = "";
 
     const hour = Number(input.dataset.hour);
     const record = getRecord(input.dataset.recordDate);
@@ -1137,16 +1149,19 @@
 
   function handleMonthVolumeBlur(event) {
     const input = event.currentTarget;
+    const error = input.parentElement.querySelector(".volume-input-error");
     const trimmed = input.value.trim();
     const parsed = trimmed === "" ? null : parseVolume(trimmed);
 
     if (parsed !== null) {
       input.value = String(parsed).replace(".", ",");
     } else if (trimmed !== "") {
-      const stored = getStoredVolume(input.dataset.recordDate, Number(input.dataset.hour));
-      input.value = stored === null ? "" : String(stored).replace(".", ",");
+      input.setAttribute("aria-invalid", "true");
+      error.textContent = "Введите 0 или положительное число";
+      return;
     }
     input.removeAttribute("aria-invalid");
+    error.textContent = "";
   }
 
   function createDayCard(currentDate, previousDate) {
@@ -1491,16 +1506,7 @@
   }
 
   function formatMoneyAmount(value) {
-    if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
-      return "—";
-    }
-
-    const normalized = Object.is(value, -0) ? 0 : value;
-    return new Intl.NumberFormat("ru-RU", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-      useGrouping: true
-    }).format(normalized).replace(/[\u00a0\u202f]/g, " ") + " тенге";
+    return formatWholeMoney(value);
   }
 
   function isValidVolume(value) {
@@ -1810,7 +1816,6 @@
     const tariff = getMonthlyTariff(getMonthForPeriod(input.dataset.period));
 
     if (value === null) {
-      input.value = "";
       input.setAttribute("aria-invalid", "true");
       error.textContent = input.dataset.tariff === "vat"
         ? "Введите НДС: 0 или больше"
