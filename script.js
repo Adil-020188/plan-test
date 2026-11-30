@@ -32,6 +32,7 @@
     monthDifferenceTotal: document.querySelector("#month-difference-total"),
     monthPercentTotal: document.querySelector("#month-percent-total"),
     monthCompleteDays: document.querySelector("#month-complete-days"),
+    saveStatus: document.querySelector("#save-status"),
     forecastLastDate: document.querySelector("#forecast-last-date"),
     forecastFirstDate: document.querySelector("#forecast-first-date"),
     forecastSecondDate: document.querySelector("#forecast-second-date"),
@@ -44,6 +45,7 @@
     xlsxFile: document.querySelector("#xlsx-file"),
     checkXlsx: document.querySelector("#check-xlsx"),
     loadXlsx: document.querySelector("#load-xlsx"),
+    importEmptyState: document.querySelector("#import-empty-state"),
     importResult: document.querySelector("#import-result"),
     importStatus: document.querySelector("#import-status"),
     importFileName: document.querySelector("#import-file-name"),
@@ -772,6 +774,7 @@
     elements.forecastResults.replaceChildren();
     elements.forecastResultMessage.textContent = message;
     elements.forecastResultMessage.classList.toggle("has-errors", Boolean(hasErrors));
+    elements.forecastResultMessage.classList.remove("is-success");
   }
 
   function createForecastResultCard(day) {
@@ -862,6 +865,7 @@
 
     const isStale = isForecastPreviewStale(preview);
     elements.forecastResultMessage.classList.toggle("has-errors", isStale);
+    elements.forecastResultMessage.classList.toggle("is-success", !isStale);
     if (isStale) {
       elements.forecastResultMessage.textContent = "Данные изменились — рассчитайте прогноз снова.";
       return;
@@ -916,7 +920,7 @@
     };
   }
 
-  function handleForecastCalculation() {
+  function performForecastCalculation() {
     const currentMonth = elements.analyticsMonth.value;
     const latestDate = findLatestFactDate(currentMonth);
     if (!isMonthString(currentMonth) || !latestDate) {
@@ -964,6 +968,24 @@
     };
     renderForecastResult(forecastPreview);
     renderHomeChartFrame(elements.mainMonth.value);
+  }
+
+  function handleForecastCalculation() {
+    elements.calculateForecast.disabled = true;
+    elements.calculateForecast.textContent = "Рассчитываем…";
+    elements.forecastResultMessage.textContent = "Рассчитываем прогноз…";
+    elements.forecastResultMessage.classList.remove("has-errors", "is-success");
+
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        try {
+          performForecastCalculation();
+        } finally {
+          elements.calculateForecast.disabled = false;
+          elements.calculateForecast.textContent = "Рассчитать прогноз";
+        }
+      });
+    });
   }
 
   function createMonthVolumeCell(recordDate, currentDate, previousDate, hour, time, period) {
@@ -1105,7 +1127,7 @@
     const hour = Number(input.dataset.hour);
     const record = getRecord(input.dataset.recordDate);
     record.volumes[hour] = parsed;
-    saveState();
+    setSaveStatus(saveState());
 
     const card = input.closest(".day-card");
     updateDaySummary(card);
@@ -1560,6 +1582,12 @@
     elements.currentTariffDate.textContent = monthLabel(currentMonth);
   }
 
+  function setSaveStatus(saved) {
+    elements.saveStatus.textContent = saved ? "Сохранено" : "Не удалось сохранить данные";
+    elements.saveStatus.classList.toggle("is-success", saved);
+    elements.saveStatus.classList.toggle("has-errors", !saved);
+  }
+
   function loadVisibleData() {
     updateTariffMonthLabels(elements.analyticsMonth.value);
     updateClearMonthOptions(elements.analyticsMonth.value);
@@ -1577,7 +1605,7 @@
       ? elements.analyticsMonth.value
       : null;
     elements.mainMonth.value = state.analyticsMonth || "";
-    saveState();
+    setSaveStatus(saveState());
     loadVisibleData();
     renderMonthDays();
   }
@@ -1587,7 +1615,7 @@
       ? elements.mainMonth.value
       : null;
     elements.analyticsMonth.value = state.analyticsMonth || "";
-    saveState();
+    setSaveStatus(saveState());
     loadVisibleData();
     renderMonthDays();
   }
@@ -1794,7 +1822,7 @@
     input.value = formatRate(value);
     input.removeAttribute("aria-invalid");
     error.textContent = "";
-    saveState();
+    setSaveStatus(saveState());
     renderMonthSummary(elements.analyticsMonth.value);
   }
 
@@ -2225,8 +2253,11 @@
 
   function renderImportResult(fileName, result) {
     const hasErrors = result.errors.length > 0;
+    const canLoad = !hasErrors && result.records.length > 0;
     pendingImport = hasErrors ? null : result;
+    elements.importEmptyState.hidden = true;
     elements.importResult.hidden = false;
+    elements.importResult.classList.toggle("is-success", canLoad);
     elements.importStatus.textContent = hasErrors
       ? "Файл не прошёл проверку"
       : "Файл проверен, данные не загружены";
@@ -2248,16 +2279,30 @@
       elements.importErrorList.appendChild(item);
     });
 
-    elements.loadXlsx.disabled = hasErrors;
+    elements.loadXlsx.disabled = !canLoad;
+    setImportActionPriority(canLoad);
     elements.importActionHelp.textContent = hasErrors
       ? "Исправьте ошибки и проверьте файл снова."
       : "Проверьте итог и загрузите объёмы.";
+  }
+
+  function setImportActionPriority(canLoad) {
+    elements.checkXlsx.classList.toggle("primary-button", !canLoad);
+    elements.checkXlsx.classList.toggle("secondary-button", canLoad);
+    elements.loadXlsx.classList.toggle("primary-button", canLoad);
+    elements.loadXlsx.classList.toggle("secondary-button", !canLoad);
   }
 
   function resetImportCheck() {
     pendingImport = null;
     elements.loadXlsx.disabled = true;
     elements.importResult.hidden = true;
+    elements.importResult.classList.remove("is-success");
+    elements.importEmptyState.hidden = false;
+    elements.importEmptyState.textContent = elements.xlsxFile.files.length
+      ? "Файл выбран. Нажмите «Проверить файл»."
+      : "Выберите файл .xlsx для проверки.";
+    setImportActionPriority(false);
   }
 
   function emptyImportResult(message) {
@@ -2288,6 +2333,10 @@
       return;
     }
 
+    elements.importResult.hidden = true;
+    elements.importEmptyState.hidden = false;
+    elements.importEmptyState.textContent = "Проверяем файл…";
+    setImportActionPriority(false);
     elements.checkXlsx.disabled = true;
     elements.checkXlsx.textContent = "Проверяем…";
 
@@ -2325,6 +2374,7 @@
     if (!saveState(nextState)) {
       elements.importStatus.textContent = "Не удалось сохранить объёмы";
       elements.importStatus.classList.add("has-errors");
+      elements.importResult.classList.remove("is-success");
       elements.importActionHelp.textContent = "Проверьте доступ к хранилищу браузера и повторите загрузку.";
       return;
     }
@@ -2335,7 +2385,9 @@
     elements.importStatus.textContent = "Загружено: " + result.records.length + " строк за "
       + result.months.map(monthLabel).join(", ");
     elements.importStatus.classList.remove("has-errors");
+    elements.importResult.classList.add("is-success");
     elements.importActionHelp.textContent = "Объёмы сохранены в браузере.";
+    setImportActionPriority(false);
 
     elements.analyticsMonth.value = latestMonth;
     elements.mainMonth.value = latestMonth;

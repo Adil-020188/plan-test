@@ -89,6 +89,45 @@
     </section>
 
     <div class="analytics-layout" data-view="analytics" hidden>
+      <section class="panel month-panel" aria-labelledby="month-title">
+        <div class="section-heading">
+          <div>
+            <p class="step-label">Месяц</p>
+            <h2 id="month-title">Аналитика месяца</h2>
+          </div>
+          <label class="field-group month-picker" for="analytics-month">
+            <span>Текущий месяц</span>
+            <input id="analytics-month" type="month">
+          </label>
+        </div>
+
+        <span class="status-badge" id="save-status" aria-live="polite">Данные сохраняются автоматически</span>
+        <p class="unit-note month-note">Нажмите на день, чтобы открыть или скрыть 24 почасовых значения.</p>
+        <dl class="month-summary" aria-label="Итоги выбранного месяца">
+          <div>
+            <dt>Предыдущий месяц</dt>
+            <dd><span id="month-previous-total">0</span> кВт*ч</dd>
+          </div>
+          <div>
+            <dt>Текущий месяц</dt>
+            <dd><span id="month-current-total">0</span> кВт*ч</dd>
+          </div>
+          <div>
+            <dt>Разница</dt>
+            <dd><span id="month-difference-total">0</span> кВт*ч</dd>
+          </div>
+          <div>
+            <dt>Изменение</dt>
+            <dd id="month-percent-total">—</dd>
+          </div>
+          <div>
+            <dt>Полные дни</dt>
+            <dd id="month-complete-days">0</dd>
+          </div>
+        </dl>
+        <div class="month-day-list" id="month-day-list" aria-live="polite"></div>
+      </section>
+
       <section class="panel import-panel analytics-import-panel" aria-labelledby="import-title">
         <div class="section-heading compact-heading">
           <div>
@@ -108,6 +147,10 @@
           </label>
           <button class="primary-button" id="check-xlsx" type="button">Проверить файл</button>
         </div>
+
+        <p class="workflow-status" id="import-empty-state" role="status" aria-live="polite">
+          Выберите файл .xlsx для проверки.
+        </p>
 
         <div class="import-result" id="import-result" aria-live="polite" hidden>
           <p class="import-status" id="import-status"></p>
@@ -146,88 +189,6 @@
             <p class="field-help" id="import-action-help"></p>
           </div>
         </div>
-      </section>
-
-      <section class="panel clear-panel analytics-clear-panel" aria-labelledby="clear-title">
-        <div class="section-heading compact-heading">
-          <div>
-            <p class="step-label">Очистка</p>
-            <h2 id="clear-title">Очистить почасовые объёмы</h2>
-          </div>
-          <p class="unit-note">Очистка требует подтверждения</p>
-        </div>
-
-        <div class="clear-options">
-          <section class="clear-option" aria-labelledby="clear-date-title">
-            <h3 id="clear-date-title">Конкретная дата</h3>
-            <p>Очистятся только 24 часа указанной даты.</p>
-            <div class="clear-controls">
-              <label class="field-group" for="clear-date">
-                <span>Дата</span>
-                <input id="clear-date" type="date">
-                <small class="input-error" id="clear-date-error"></small>
-              </label>
-              <button class="danger-button" id="clear-date-button" type="button">Очистить дату</button>
-            </div>
-            <p class="clear-message" id="clear-date-message" role="status" aria-live="polite" hidden></p>
-          </section>
-
-          <section class="clear-option" aria-labelledby="clear-month-title">
-            <h3 id="clear-month-title">Целый месяц</h3>
-            <p>Тарифы, НДС и остальные месяцы сохранятся.</p>
-            <div class="clear-controls">
-              <label class="field-group" for="clear-month-scope">
-                <span>Месяц</span>
-                <select id="clear-month-scope">
-                  <option value="current">Выбранный месяц</option>
-                  <option value="previous">Предыдущий месяц</option>
-                </select>
-                <small class="input-error" id="clear-month-error"></small>
-              </label>
-              <button class="danger-button" id="clear-month-button" type="button">Очистить месяц</button>
-            </div>
-            <p class="clear-message" id="clear-month-message" role="status" aria-live="polite" hidden></p>
-          </section>
-        </div>
-      </section>
-
-      <section class="panel month-panel" aria-labelledby="month-title">
-        <div class="section-heading">
-          <div>
-            <p class="step-label">Месяц</p>
-            <h2 id="month-title">Аналитика месяца</h2>
-          </div>
-          <label class="field-group month-picker" for="analytics-month">
-            <span>Текущий месяц</span>
-            <input id="analytics-month" type="month">
-          </label>
-        </div>
-
-        <span class="status-badge" id="save-status" aria-live="polite">Данные сохраняются автоматически</span>
-        <p class="unit-note month-note">Нажмите на день, чтобы открыть или скрыть 24 почасовых значения.</p>
-        <dl class="month-summary" aria-label="Итоги выбранного месяца">
-          <div>
-            <dt>Предыдущий месяц</dt>
-            <dd><span id="month-previous-total">0</span> кВт*ч</dd>
-          </div>
-          <div>
-            <dt>Текущий месяц</dt>
-            <dd><span id="month-current-total">0</span> кВт*ч</dd>
-          </div>
-          <div>
-            <dt>Разница</dt>
-            <dd><span id="month-difference-total">0</span> кВт*ч</dd>
-          </div>
-          <div>
-            <dt>Изменение</dt>
-            <dd id="month-percent-total">—</dd>
-          </div>
-          <div>
-            <dt>Полные дни</dt>
-            <dd id="month-complete-days">0</dd>
-          </div>
-        </dl>
-        <div class="month-day-list" id="month-day-list" aria-live="polite"></div>
       </section>
 
       <section class="panel tariff-panel" aria-labelledby="tariffs-title">
@@ -312,7 +273,7 @@
         <div class="section-heading compact-heading">
           <div>
             <p class="step-label">Планирование</p>
-            <h2 id="forecast-title">ПРОГНОЗ</h2>
+            <h2 id="forecast-title">Прогноз</h2>
           </div>
           <p class="unit-note">24 часа на двое суток</p>
         </div>
@@ -342,6 +303,49 @@
           Нажмите «Рассчитать прогноз», чтобы получить почасовые объёмы на двое суток.
         </p>
         <div class="forecast-results" id="forecast-results" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="panel clear-panel analytics-clear-panel" aria-labelledby="clear-title">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="step-label">Очистка</p>
+            <h2 id="clear-title">Очистить почасовые объёмы</h2>
+          </div>
+          <p class="unit-note">Очистка требует подтверждения</p>
+        </div>
+
+        <div class="clear-options">
+          <section class="clear-option" aria-labelledby="clear-date-title">
+            <h3 id="clear-date-title">Конкретная дата</h3>
+            <p>Очистятся только 24 часа указанной даты.</p>
+            <div class="clear-controls">
+              <label class="field-group" for="clear-date">
+                <span>Дата</span>
+                <input id="clear-date" type="date">
+                <small class="input-error" id="clear-date-error"></small>
+              </label>
+              <button class="danger-button" id="clear-date-button" type="button">Очистить дату</button>
+            </div>
+            <p class="clear-message" id="clear-date-message" role="status" aria-live="polite" hidden></p>
+          </section>
+
+          <section class="clear-option" aria-labelledby="clear-month-title">
+            <h3 id="clear-month-title">Целый месяц</h3>
+            <p>Тарифы, НДС и остальные месяцы сохранятся.</p>
+            <div class="clear-controls">
+              <label class="field-group" for="clear-month-scope">
+                <span>Месяц</span>
+                <select id="clear-month-scope">
+                  <option value="current">Выбранный месяц</option>
+                  <option value="previous">Предыдущий месяц</option>
+                </select>
+                <small class="input-error" id="clear-month-error"></small>
+              </label>
+              <button class="danger-button" id="clear-month-button" type="button">Очистить месяц</button>
+            </div>
+            <p class="clear-message" id="clear-month-message" role="status" aria-live="polite" hidden></p>
+          </section>
+        </div>
       </section>
     </div>
   </main>
