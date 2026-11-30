@@ -313,6 +313,9 @@
       daySpacing: daySpacing
     };
     const fragment = document.createDocumentFragment();
+    const previousCount = days.filter(function (item) { return item.previous !== null; }).length;
+    const currentCount = days.filter(function (item) { return item.current !== null; }).length;
+    const plannedCount = days.filter(function (item) { return item.planned !== null; }).length;
 
     appendChartText(fragment, "Объём, кВт*ч", 20, 28, "home-chart-unit-label");
 
@@ -349,15 +352,22 @@
     appendChartSeries(fragment, days, "current", maximum, plot);
     appendChartSeries(fragment, days, "planned", maximum, plot);
 
+    if (previousCount + currentCount + plannedCount === 0) {
+      appendChartText(
+        fragment,
+        "За выбранный месяц пока нет почасовых данных",
+        (plotLeft + plotRight) / 2,
+        190,
+        "home-chart-empty-label"
+      );
+    }
+
     days.forEach(function (item, index) {
       const x = plotLeft + daySpacing * (index + 0.5);
       appendChartText(fragment, formatChartDate(currentMonth, item.day), x, 382, "home-chart-date-label");
     });
 
     chart.appendChild(fragment);
-    const previousCount = days.filter(function (item) { return item.previous !== null; }).length;
-    const currentCount = days.filter(function (item) { return item.current !== null; }).length;
-    const plannedCount = days.filter(function (item) { return item.planned !== null; }).length;
     elements.homeChartDescription.textContent = "График суточных объёмов за "
       + monthLabel(currentMonth)
       + ": от 0 до "
