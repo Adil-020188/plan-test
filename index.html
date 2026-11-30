@@ -8,13 +8,14 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="page-shell">
+  <div class="page-shell">
     <header class="page-header">
       <p class="eyebrow">Планировщик электроэнергии</p>
       <h1>Сравнение потребления</h1>
       <p class="intro">Сравните почасовые объёмы выбранного и предыдущего месяцев.</p>
     </header>
 
+    <main>
     <nav class="section-nav" aria-label="Разделы планировщика">
       <button class="section-nav-button is-active" type="button" data-view-target="main" aria-pressed="true">Главная</button>
       <button class="section-nav-button" type="button" data-view-target="analytics" aria-pressed="false">Аналитика</button>
@@ -125,7 +126,7 @@
             <dd id="month-complete-days">0</dd>
           </div>
         </dl>
-        <div class="month-day-list" id="month-day-list"></div>
+        <section class="month-day-list" id="month-day-list" aria-label="Дни выбранного месяца"></section>
       </section>
 
       <section class="panel import-panel analytics-import-panel" aria-labelledby="import-title">
@@ -152,7 +153,7 @@
           Выберите файл .xlsx для проверки.
         </p>
 
-        <div class="import-result" id="import-result" hidden>
+        <section class="import-result" id="import-result" aria-label="Результат импорта" hidden>
           <p class="import-status" id="import-status" role="status" aria-live="polite"></p>
           <dl class="import-summary">
             <div>
@@ -188,7 +189,7 @@
             <button class="secondary-button" id="load-xlsx" type="button" disabled>Загрузить объёмы</button>
             <p class="field-help" id="import-action-help"></p>
           </div>
-        </div>
+        </section>
       </section>
 
       <section class="panel tariff-panel" aria-labelledby="tariffs-title">
@@ -206,12 +207,12 @@
             <p class="tariff-date" id="previous-tariff-date">—</p>
             <label class="field-group" for="previous-tariff-without-vat">
               <span>Тариф без НДС, ₸/кВт*ч</span>
-              <input id="previous-tariff-without-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-period="previous" data-tariff="withoutVat" aria-describedby="previous-tariff-without-vat-error" aria-errormessage="previous-tariff-without-vat-error">
+              <input id="previous-tariff-without-vat" class="tariff-input" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="0" data-period="previous" data-tariff="withoutVat" aria-describedby="previous-tariff-without-vat-error" aria-errormessage="previous-tariff-without-vat-error">
               <small class="input-error" id="previous-tariff-without-vat-error"></small>
             </label>
             <label class="field-group" for="previous-vat">
               <span>НДС, %</span>
-              <input id="previous-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="16" data-period="previous" data-tariff="vat" aria-describedby="previous-vat-error" aria-errormessage="previous-vat-error">
+              <input id="previous-vat" class="tariff-input" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="16" data-period="previous" data-tariff="vat" aria-describedby="previous-vat-error" aria-errormessage="previous-vat-error">
               <small class="input-error" id="previous-vat-error"></small>
             </label>
             <dl class="tariff-results" data-period="previous" aria-label="Расчёт предыдущего месяца">
@@ -239,12 +240,12 @@
             <p class="tariff-date" id="current-tariff-date">—</p>
             <label class="field-group" for="current-tariff-without-vat">
               <span>Тариф без НДС, ₸/кВт*ч</span>
-              <input id="current-tariff-without-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" data-period="current" data-tariff="withoutVat" aria-describedby="current-tariff-without-vat-error" aria-errormessage="current-tariff-without-vat-error">
+              <input id="current-tariff-without-vat" class="tariff-input" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="0" data-period="current" data-tariff="withoutVat" aria-describedby="current-tariff-without-vat-error" aria-errormessage="current-tariff-without-vat-error">
               <small class="input-error" id="current-tariff-without-vat-error"></small>
             </label>
             <label class="field-group" for="current-vat">
               <span>НДС, %</span>
-              <input id="current-vat" class="tariff-input" type="text" inputmode="decimal" autocomplete="off" placeholder="16" data-period="current" data-tariff="vat" aria-describedby="current-vat-error" aria-errormessage="current-vat-error">
+              <input id="current-vat" class="tariff-input" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="16" data-period="current" data-tariff="vat" aria-describedby="current-vat-error" aria-errormessage="current-vat-error">
               <small class="input-error" id="current-vat-error"></small>
             </label>
             <dl class="tariff-results" data-period="current" aria-label="Расчёт текущего месяца">
@@ -302,7 +303,7 @@
         <p class="forecast-result-message" id="forecast-result-message" role="status" aria-live="polite">
           Нажмите «Рассчитать прогноз», чтобы получить почасовые объёмы на двое суток.
         </p>
-        <div class="forecast-results" id="forecast-results" hidden></div>
+        <section class="forecast-results" id="forecast-results" aria-label="Результаты прогноза" hidden></section>
       </section>
 
       <section class="panel clear-panel analytics-clear-panel" aria-labelledby="clear-title">
@@ -348,7 +349,10 @@
         </div>
       </section>
     </div>
-  </main>
+    </main>
+
+    <footer class="visually-hidden">Данные планировщика хранятся только в этом браузере.</footer>
+  </div>
 
   <script src="script.js"></script>
 </body>

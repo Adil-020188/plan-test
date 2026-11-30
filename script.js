@@ -1499,10 +1499,7 @@
       return "";
     }
 
-    return new Intl.NumberFormat("ru-RU", {
-      maximumFractionDigits: 20,
-      useGrouping: true
-    }).format(value);
+    return String(value);
   }
 
   function formatMoneyAmount(value) {
