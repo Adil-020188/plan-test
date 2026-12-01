@@ -90,7 +90,7 @@
       button.setAttribute("aria-pressed", String(isActive));
     });
     state.view = safeView;
-    saveState();
+    setSaveStatus(saveState());
   }
 
   function isMonthString(value) {
