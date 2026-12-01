@@ -438,7 +438,7 @@
     elements.monthPreviousTotal.textContent = formatNumber(summary.previousTotal, DISPLAY_VOLUME_DECIMALS);
     elements.monthCurrentTotal.textContent = formatNumber(summary.currentTotal, DISPLAY_VOLUME_DECIMALS);
     elements.monthDifferenceTotal.textContent = formatSignedNumber(difference, DISPLAY_VOLUME_DECIMALS);
-    elements.monthPercentTotal.textContent = percent === null ? "—" : formatNumber(percent, 2) + "%";
+    elements.monthPercentTotal.textContent = percent === null ? "—" : formatSignedNumber(percent, 2) + "%";
     elements.monthCompleteDays.textContent = summary.completeDays + " из " + summary.dayCount;
     setDifferenceStyle(elements.monthDifferenceTotal, difference);
     setDifferenceStyle(elements.monthPercentTotal, percent);
@@ -527,7 +527,7 @@
     setDayMetric(card, "previous-total", previous.hasData ? formatNumber(previous.total, DISPLAY_VOLUME_DECIMALS) : "—", null);
     setDayMetric(card, "current-total", current.hasData ? formatNumber(current.total, DISPLAY_VOLUME_DECIMALS) : "—", null);
     setDayMetric(card, "difference", difference === null ? "—" : formatSignedNumber(difference, DISPLAY_VOLUME_DECIMALS), difference);
-    setDayMetric(card, "percent", percent === null ? "—" : formatNumber(percent, 2) + "%", percent);
+    setDayMetric(card, "percent", percent === null ? "—" : formatSignedNumber(percent, 2) + "%", percent);
     setDayMetric(card, "filled", current.filled + " из " + HOUR_COUNT, null);
   }
 
@@ -1115,7 +1115,7 @@
     const difference = (current === null ? 0 : current) - (previous === null ? 0 : previous);
     const percent = previous !== null && previous > 0 ? (difference / previous) * 100 : null;
     differenceCell.textContent = formatSignedNumber(difference, DISPLAY_VOLUME_DECIMALS);
-    percentCell.textContent = percent === null ? "—" : formatNumber(percent, 2) + "%";
+    percentCell.textContent = percent === null ? "—" : formatSignedNumber(percent, 2) + "%";
     setDifferenceStyle(differenceCell, difference);
     setDifferenceStyle(percentCell, percent === null ? null : percent);
   }
