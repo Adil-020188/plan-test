@@ -178,6 +178,59 @@ h2 {
   box-shadow: var(--shadow);
 }
 
+.about-description {
+  max-width: 880px;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+
+.about-features {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.about-repository {
+  margin: 20px 0 0;
+}
+
+.about-repository a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-dark);
+  font-weight: 800;
+}
+
+.about-repository a:hover {
+  color: var(--accent);
+}
+
+.about-repository a:focus-visible {
+  border-radius: 4px;
+  outline: 3px solid rgba(37, 99, 235, 0.24);
+  outline-offset: 3px;
+}
+
+.about-figure {
+  margin: 24px 0 0;
+}
+
+.about-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.about-figure figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
 .section-heading {
   display: flex;
   align-items: center;
