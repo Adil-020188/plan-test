@@ -2196,7 +2196,7 @@
       errors.push("Файл: строк больше " + MAX_IMPORT_ROWS);
     }
 
-    dataRows.slice(0, MAX_IMPORT_ROWS).forEach(function (row) {
+    dataRows.forEach(function (row) {
       const dateValue = row.cells[columns.date];
       const hourValue = row.cells[columns.hour];
       const volumeValue = row.cells[columns.volume];
