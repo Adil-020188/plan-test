@@ -4,7 +4,7 @@
   const STORAGE_KEY = "energyPlannerComparisonV1";
   const HOUR_COUNT = 24;
   const DISPLAY_VOLUME_DECIMALS = 6;
-  const MAX_HOURLY_VOLUME = Number.MAX_VALUE / (HOUR_COUNT * 2);
+  const MAX_HOURLY_VOLUME = Number.MAX_SAFE_INTEGER;
   const MAX_XLSX_SIZE = 5 * 1024 * 1024;
   const MAX_IMPORT_ROWS = 62 * HOUR_COUNT;
   const DEFAULT_VAT = 16;
