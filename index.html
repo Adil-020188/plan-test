@@ -26,6 +26,8 @@
       --color-success: #067647;
       --color-success-container: #ECFDF3;
       --color-on-success-container: #05603A;
+      --color-chart-previous: #C2410C;
+      --color-chart-planned: #15803D;
 
       --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
       --text-display: clamp(2rem, 4vw, 2.5rem);
@@ -73,65 +75,65 @@
           <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Сводка</p>
           <h2 class="m-0 text-title font-bold" id="home-summary-title">Картина месяца</h2>
         </div>
-        <label class="field-group month-picker flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="main-month">
+        <label class="field-group month-picker flex w-full max-w-[260px] min-w-0 flex-col gap-2 text-label font-bold text-on-surface max-[760px]:max-w-none" for="main-month">
           <span>Текущий месяц</span>
           <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" id="main-month" type="month">
         </label>
       </div>
 
-      <dl class="home-summary" aria-label="Краткая сводка выбранного месяца">
-        <div>
-          <dt>Объём месяца</dt>
-          <dd><span id="home-current-total">0</span> кВт*ч</dd>
+      <dl class="home-summary m-0 grid grid-cols-4 gap-4 max-[760px]:grid-cols-2 max-[420px]:gap-2" aria-label="Краткая сводка выбранного месяца">
+        <div class="min-h-[108px] min-w-0 rounded-md3-md border border-outline-variant bg-surface-container p-5 max-[760px]:min-h-24 max-[760px]:p-[14px] max-[420px]:min-h-[92px] max-[420px]:p-3">
+          <dt class="text-label font-bold text-on-surface-variant">Объём месяца</dt>
+          <dd class="mt-2 mb-0 wrap-anywhere text-xl font-[750] tabular-nums max-[420px]:text-[0.94rem]"><span id="home-current-total">0</span> кВт*ч</dd>
         </div>
-        <div>
-          <dt>Предыдущий месяц</dt>
-          <dd><span id="home-previous-total">0</span> кВт*ч</dd>
+        <div class="min-h-[108px] min-w-0 rounded-md3-md border border-outline-variant bg-surface-container p-5 max-[760px]:min-h-24 max-[760px]:p-[14px] max-[420px]:min-h-[92px] max-[420px]:p-3">
+          <dt class="text-label font-bold text-on-surface-variant">Предыдущий месяц</dt>
+          <dd class="mt-2 mb-0 wrap-anywhere text-xl font-[750] tabular-nums max-[420px]:text-[0.94rem]"><span id="home-previous-total">0</span> кВт*ч</dd>
         </div>
-        <div>
-          <dt>Разница</dt>
-          <dd><span id="home-difference-total">0</span> кВт*ч</dd>
+        <div class="min-h-[108px] min-w-0 rounded-md3-md border border-outline-variant bg-surface-container p-5 max-[760px]:min-h-24 max-[760px]:p-[14px] max-[420px]:min-h-[92px] max-[420px]:p-3">
+          <dt class="text-label font-bold text-on-surface-variant">Разница</dt>
+          <dd class="mt-2 mb-0 wrap-anywhere text-xl font-[750] tabular-nums max-[420px]:text-[0.94rem]"><span id="home-difference-total">0</span> кВт*ч</dd>
         </div>
-        <div>
-          <dt>Изменение</dt>
-          <dd id="home-percent-total">—</dd>
+        <div class="min-h-[108px] min-w-0 rounded-md3-md border border-outline-variant bg-surface-container p-5 max-[760px]:min-h-24 max-[760px]:p-[14px] max-[420px]:min-h-[92px] max-[420px]:p-3">
+          <dt class="text-label font-bold text-on-surface-variant">Изменение</dt>
+          <dd class="mt-2 mb-0 wrap-anywhere text-xl font-[750] tabular-nums max-[420px]:text-[0.94rem]" id="home-percent-total">—</dd>
         </div>
-        <div>
-          <dt>Сумма без НДС</dt>
-          <dd id="home-without-vat">—</dd>
+        <div class="min-h-[108px] min-w-0 rounded-md3-md border border-outline-variant bg-surface-container p-5 max-[760px]:min-h-24 max-[760px]:p-[14px] max-[420px]:min-h-[92px] max-[420px]:p-3">
+          <dt class="text-label font-bold text-on-surface-variant">Сумма без НДС</dt>
+          <dd class="mt-2 mb-0 wrap-anywhere text-xl font-[750] tabular-nums max-[420px]:text-[0.94rem]" id="home-without-vat">—</dd>
         </div>
-        <div>
-          <dt>Сумма с НДС</dt>
-          <dd id="home-with-vat">—</dd>
+        <div class="min-h-[108px] min-w-0 rounded-md3-md border border-outline-variant bg-surface-container p-5 max-[760px]:min-h-24 max-[760px]:p-[14px] max-[420px]:min-h-[92px] max-[420px]:p-3">
+          <dt class="text-label font-bold text-on-surface-variant">Сумма с НДС</dt>
+          <dd class="mt-2 mb-0 wrap-anywhere text-xl font-[750] tabular-nums max-[420px]:text-[0.94rem]" id="home-with-vat">—</dd>
         </div>
-        <div>
-          <dt>Заполнено дней</dt>
-          <dd id="home-complete-days">0</dd>
+        <div class="min-h-[108px] min-w-0 rounded-md3-md border border-outline-variant bg-surface-container p-5 max-[760px]:min-h-24 max-[760px]:p-[14px] max-[420px]:min-h-[92px] max-[420px]:p-3">
+          <dt class="text-label font-bold text-on-surface-variant">Заполнено дней</dt>
+          <dd class="mt-2 mb-0 wrap-anywhere text-xl font-[750] tabular-nums max-[420px]:text-[0.94rem]" id="home-complete-days">0</dd>
         </div>
-        <div>
-          <dt>Выше 20%</dt>
-          <dd id="home-threshold-days">0</dd>
+        <div class="min-h-[108px] min-w-0 rounded-md3-md border border-outline-variant bg-surface-container p-5 max-[760px]:min-h-24 max-[760px]:p-[14px] max-[420px]:min-h-[92px] max-[420px]:p-3">
+          <dt class="text-label font-bold text-on-surface-variant">Выше 20%</dt>
+          <dd class="mt-2 mb-0 wrap-anywhere text-xl font-[750] tabular-nums max-[420px]:text-[0.94rem]" id="home-threshold-days">0</dd>
         </div>
       </dl>
 
-      <section class="home-chart-section" aria-labelledby="home-chart-title">
-        <div class="home-chart-heading">
+      <section class="home-chart-section mt-8 min-w-0 border-t border-outline-variant pt-7" aria-labelledby="home-chart-title">
+        <div class="home-chart-heading mb-4 flex items-end justify-between gap-5 max-[760px]:flex-col max-[760px]:items-start max-[760px]:gap-[6px]">
           <div>
-            <h3 id="home-chart-title">Суточные объёмы</h3>
-            <p>Фактические данные выбранного и предыдущего месяцев</p>
+            <h3 class="mt-0 mb-1 text-[1.125rem] font-bold" id="home-chart-title">Суточные объёмы</h3>
+            <p class="m-0 text-label text-on-surface-variant">Фактические данные выбранного и предыдущего месяцев</p>
           </div>
-          <ul class="home-chart-legend" aria-label="Обозначения графика">
-            <li><span class="home-chart-legend-line legend-previous" aria-hidden="true"></span>Факт предыдущего месяца</li>
-            <li><span class="home-chart-legend-line legend-current" aria-hidden="true"></span>Факт текущего месяца</li>
-            <li><span class="home-chart-legend-line legend-planned" aria-hidden="true"></span>Плановый объём</li>
+          <ul class="home-chart-legend m-0 flex list-none flex-wrap justify-end gap-x-4 gap-y-2 p-0 text-label font-bold text-on-surface-variant max-[760px]:justify-start" aria-label="Обозначения графика">
+            <li class="flex items-center gap-2"><span class="home-chart-legend-line legend-previous h-[3px] w-6 rounded-full bg-chart-previous" aria-hidden="true"></span>Факт предыдущего месяца</li>
+            <li class="flex items-center gap-2"><span class="home-chart-legend-line legend-current h-[3px] w-6 rounded-full bg-primary" aria-hidden="true"></span>Факт текущего месяца</li>
+            <li class="flex items-center gap-2"><span class="home-chart-legend-line legend-planned h-[3px] w-6 rounded-full bg-chart-planned" aria-hidden="true"></span>Плановый объём</li>
           </ul>
         </div>
-        <div class="home-chart-scroll" role="region" tabindex="0" aria-label="График суточных объёмов, прокрутка по горизонтали">
-          <svg id="home-volume-chart" class="home-chart" role="img" aria-labelledby="home-chart-title home-chart-description" viewBox="0 0 1400 430">
+        <div class="home-chart-scroll w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-md3-md border border-outline-variant bg-surface outline-none [scrollbar-color:var(--color-primary)_var(--color-surface-container-high)] [touch-action:pan-x_pan-y] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" role="region" tabindex="0" aria-label="График суточных объёмов, прокрутка по горизонтали">
+          <svg id="home-volume-chart" class="home-chart block h-auto w-full min-w-full font-sans max-[760px]:w-[1600px] max-[760px]:min-w-[1600px]" role="img" aria-labelledby="home-chart-title home-chart-description" viewBox="0 0 1400 430">
             <desc id="home-chart-description">Шкала суточных объёмов выбранного месяца.</desc>
           </svg>
         </div>
-        <p class="home-chart-scroll-hint">Проведите в сторону, чтобы увидеть остальные даты.</p>
+        <p class="home-chart-scroll-hint mt-[10px] mb-0 hidden text-label text-on-surface-variant max-[760px]:block">Проведите в сторону, чтобы увидеть остальные даты.</p>
       </section>
     </section>
 
@@ -142,7 +144,7 @@
             <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Месяц</p>
             <h2 class="m-0 text-title font-bold" id="month-title">Аналитика месяца</h2>
           </div>
-          <label class="field-group month-picker flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="analytics-month">
+          <label class="field-group month-picker flex w-full max-w-[260px] min-w-0 flex-col gap-2 text-label font-bold text-on-surface max-[760px]:max-w-none" for="analytics-month">
             <span>Текущий месяц</span>
             <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" id="analytics-month" type="month">
           </label>

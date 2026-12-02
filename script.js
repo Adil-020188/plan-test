@@ -253,8 +253,22 @@
   }
 
   function appendChartSeries(parent, days, field, maximum, plot) {
-    const seriesClass = "home-chart-series home-chart-series-" + field;
-    const pointClass = "home-chart-point home-chart-point-" + field;
+    const seriesColorClass = {
+      previous: "stroke-chart-previous",
+      current: "stroke-primary",
+      planned: "stroke-chart-planned"
+    }[field];
+    const pointColorClass = {
+      previous: "fill-chart-previous",
+      current: "fill-primary",
+      planned: "fill-chart-planned"
+    }[field];
+    const seriesClass = "home-chart-series home-chart-series-" + field
+      + " fill-none [stroke-width:3] [stroke-linecap:round] [stroke-linejoin:round] [vector-effect:non-scaling-stroke] "
+      + seriesColorClass;
+    const pointClass = "home-chart-point home-chart-point-" + field
+      + " stroke-surface [stroke-width:1.5] [vector-effect:non-scaling-stroke] "
+      + pointColorClass;
     let commands = [];
 
     function finishSegment() {
@@ -301,7 +315,7 @@
 
     if (days.length === 0) {
       elements.homeChartDescription.textContent = "Выберите месяц, чтобы увидеть шкалу суточных объёмов.";
-      appendChartText(chart, "Выберите месяц", chartWidth / 2, 215, "home-chart-date-label");
+      appendChartText(chart, "Выберите месяц", chartWidth / 2, 215, "home-chart-date-label fill-on-surface-variant text-[11px] font-semibold [text-anchor:middle]");
       return;
     }
 
@@ -319,7 +333,7 @@
     const currentCount = days.filter(function (item) { return item.current !== null; }).length;
     const plannedCount = days.filter(function (item) { return item.planned !== null; }).length;
 
-    appendChartText(fragment, "Объём, кВт*ч", 20, 28, "home-chart-unit-label");
+    appendChartText(fragment, "Объём, кВт*ч", 20, 28, "home-chart-unit-label fill-on-surface-variant text-xs font-semibold");
 
     for (let tick = 0; tick <= tickCount; tick += 1) {
       const ratio = tick / tickCount;
@@ -330,9 +344,9 @@
         y1: y,
         x2: plotRight,
         y2: y,
-        class: "home-chart-grid-line"
+        class: "home-chart-grid-line stroke-outline-variant [stroke-width:1] [stroke-dasharray:4_5] [vector-effect:non-scaling-stroke]"
       }));
-      appendChartText(fragment, formatNumber(value, 2), plotLeft - 14, y + 4, "home-chart-axis-label");
+      appendChartText(fragment, formatNumber(value, 2), plotLeft - 14, y + 4, "home-chart-axis-label fill-on-surface-variant text-xs font-semibold [text-anchor:end]");
     }
 
     fragment.appendChild(createSvgElement("line", {
@@ -340,14 +354,14 @@
       y1: plotTop,
       x2: plotLeft,
       y2: plotBottom,
-      class: "home-chart-axis-line"
+      class: "home-chart-axis-line stroke-outline [stroke-width:1.25] [vector-effect:non-scaling-stroke]"
     }));
     fragment.appendChild(createSvgElement("line", {
       x1: plotLeft,
       y1: plotBottom,
       x2: plotRight,
       y2: plotBottom,
-      class: "home-chart-axis-line"
+      class: "home-chart-axis-line stroke-outline [stroke-width:1.25] [vector-effect:non-scaling-stroke]"
     }));
 
     appendChartSeries(fragment, days, "previous", maximum, plot);
@@ -360,13 +374,13 @@
         "За выбранный месяц пока нет почасовых данных",
         (plotLeft + plotRight) / 2,
         190,
-        "home-chart-empty-label"
+        "home-chart-empty-label fill-on-surface-variant text-base font-semibold [text-anchor:middle]"
       );
     }
 
     days.forEach(function (item, index) {
       const x = plotLeft + daySpacing * (index + 0.5);
-      appendChartText(fragment, formatChartDate(currentMonth, item.day), x, 382, "home-chart-date-label");
+      appendChartText(fragment, formatChartDate(currentMonth, item.day), x, 382, "home-chart-date-label fill-on-surface-variant text-[11px] font-semibold [text-anchor:middle]");
     });
 
     chart.appendChild(fragment);
