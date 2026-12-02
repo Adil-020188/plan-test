@@ -511,9 +511,9 @@
     const labelElement = document.createElement("span");
     const valueElement = document.createElement("strong");
 
-    wrapper.className = "day-summary-metric";
-    labelElement.className = "day-summary-metric-label";
-    valueElement.className = "day-summary-metric-value";
+    wrapper.className = "day-summary-metric block min-w-0";
+    labelElement.className = "day-summary-metric-label block text-[0.8125rem] font-semibold text-on-surface-variant";
+    valueElement.className = "day-summary-metric-value mt-[3px] block wrap-anywhere text-[0.9rem] font-extrabold tabular-nums [&.negative-value]:text-primary [&.positive-value]:text-chart-previous";
     valueElement.dataset.summaryField = field;
     labelElement.textContent = label;
     wrapper.appendChild(labelElement);
@@ -804,15 +804,15 @@
     const footRow = document.createElement("tr");
     let total = 0;
 
-    card.className = "forecast-result-card";
-    heading.className = "forecast-result-card-heading";
+    card.className = "forecast-result-card min-w-0 overflow-hidden rounded-md3-lg border border-outline-variant bg-surface";
+    heading.className = "forecast-result-card-heading flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 border-0 border-b border-outline-variant bg-primary-container p-4 text-left font-[inherit] text-on-surface hover:bg-surface-container-high focus-visible:relative focus-visible:z-[1] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary max-[760px]:p-[14px]";
     heading.type = "button";
     heading.setAttribute("aria-expanded", "true");
     title.textContent = formatDate(day.date);
-    title.className = "forecast-result-card-title";
+    title.className = "forecast-result-card-title text-body font-extrabold";
     action.textContent = "Скрыть 24 часа";
-    action.className = "forecast-result-card-action";
-    table.className = "forecast-result-table";
+    action.className = "forecast-result-card-action text-right text-[0.82rem] font-bold text-on-surface-variant";
+    table.className = "forecast-result-table w-full min-w-0 table-fixed border-separate border-spacing-0 [&_th]:h-14 [&_td]:h-14 [&_th]:border-r [&_td]:border-r [&_th]:border-b [&_td]:border-b [&_th]:border-outline-variant [&_td]:border-outline-variant [&_th]:px-3 [&_td]:px-3 [&_th]:py-1.5 [&_td]:py-1.5 [&_th]:whitespace-normal [&_td]:whitespace-normal [&_th:last-child]:border-r-0 [&_td:last-child]:border-r-0 [&_thead_th]:h-16 [&_thead_th]:bg-surface-container [&_thead_th]:text-center [&_thead_th]:text-[0.84rem] [&_thead_th]:text-on-surface-variant [&_tbody_th]:bg-surface [&_tbody_th]:text-left [&_tbody_th]:text-on-surface-variant [&_tbody_td]:text-right [&_tbody_td]:font-extrabold [&_tbody_td]:tabular-nums [&_tfoot_th]:border-b-0 [&_tfoot_td]:border-b-0 [&_tfoot_th]:bg-primary-container [&_tfoot_td]:bg-primary-container [&_tfoot_th]:font-extrabold [&_tfoot_td]:font-extrabold [&_tfoot_td]:tabular-nums [&_th:first-child]:w-[45%] [&_th:first-child]:text-left [&_td:first-child]:w-[45%] [&_td:first-child]:text-left [&_th:nth-child(2)]:w-[55%] [&_td:nth-child(2)]:w-[55%] max-[760px]:[&_th]:h-[52px] max-[760px]:[&_td]:h-[52px] max-[760px]:[&_th]:px-2 max-[760px]:[&_td]:px-2 max-[760px]:[&_th]:text-[0.84rem] max-[760px]:[&_td]:text-[0.84rem]";
     body.id = "forecast-hours-" + day.date;
     heading.setAttribute("aria-controls", body.id);
 
@@ -1006,7 +1006,7 @@
     const cell = document.createElement("td");
 
     if (!recordDate) {
-      cell.className = "unavailable-volume";
+      cell.className = "unavailable-volume text-center text-on-surface-variant";
       cell.textContent = "—";
       return cell;
     }
@@ -1031,7 +1031,7 @@
     input.setAttribute("aria-errormessage", errorId);
     input.addEventListener("input", handleMonthVolumeInput);
     input.addEventListener("blur", handleMonthVolumeBlur);
-    error.className = "input-error volume-input-error";
+    error.className = "input-error volume-input-error mt-[5px] block min-h-[18px] whitespace-normal text-left text-[0.8125rem] font-semibold leading-tight text-error empty:hidden";
     error.id = errorId;
     cell.appendChild(input);
     cell.appendChild(error);
@@ -1046,16 +1046,18 @@
     const headRow = document.createElement("tr");
     const body = document.createElement("tbody");
     const headings = [
-      { title: "Час", date: null, className: "hour-column" },
+      { title: "Час", date: null, className: "hour-column sticky left-0 z-[3] w-[130px] bg-surface-container text-center text-on-surface-variant shadow-[1px_0_0_var(--color-outline-variant)]" },
       { title: "Предыдущий, кВт*ч", date: previousDate, showDate: true },
       { title: "Текущий, кВт*ч", date: currentDate, showDate: true },
       { title: "Разница, кВт*ч", date: null },
       { title: "Изменение, %", date: null }
     ];
 
-    scroll.className = "table-scroll day-table-scroll";
+    scroll.className = "table-scroll day-table-scroll m-0 w-full overflow-x-auto rounded-md3-lg border border-outline-variant outline-none [scrollbar-color:var(--color-primary)_var(--color-surface-container-high)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
     scroll.tabIndex = 0;
     scroll.setAttribute("aria-label", "Почасовые объёмы за " + formatDate(currentDate));
+
+    table.className = "w-full min-w-[840px] table-fixed border-separate border-spacing-0 [&_th]:h-14 [&_td]:h-14 [&_th]:border-r [&_td]:border-r [&_th]:border-b [&_td]:border-b [&_th]:border-outline-variant [&_td]:border-outline-variant [&_th]:px-3 [&_td]:px-3 [&_th]:py-1.5 [&_td]:py-1.5 [&_th]:text-right [&_td]:text-right [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap [&_th:last-child]:border-r-0 [&_td:last-child]:border-r-0 [&_thead_th]:h-16 [&_thead_th]:bg-surface-container [&_thead_th]:text-center [&_thead_th]:text-[0.84rem] [&_thead_th]:text-on-surface-variant [&_thead_small]:mt-[3px] [&_thead_small]:block [&_thead_small]:font-semibold [&_thead_small]:text-on-surface-variant [&_tbody_tr:last-child>*]:border-b-outline [&_tbody_tr:hover>*]:bg-surface-container [&_tfoot_th]:h-[60px] [&_tfoot_td]:h-[60px] [&_tfoot_th]:border-b-0 [&_tfoot_td]:border-b-0 [&_tfoot_th]:bg-primary-container [&_tfoot_td]:bg-primary-container [&_tfoot_th]:font-extrabold [&_tfoot_td]:font-extrabold";
 
     headings.forEach(function (heading) {
       const cell = document.createElement("th");
@@ -1083,12 +1085,12 @@
       const percentCell = document.createElement("td");
 
       row.dataset.hour = String(hour);
-      hourCell.className = "hour-column";
+      hourCell.className = "hour-column sticky left-0 z-[2] w-[130px] bg-surface text-left text-on-surface-variant shadow-[1px_0_0_var(--color-outline-variant)]";
       hourCell.scope = "row";
       hourCell.textContent = time;
-      differenceCell.className = "calculated-cell";
+      differenceCell.className = "calculated-cell font-bold tabular-nums [&.negative-value]:text-primary [&.positive-value]:text-chart-previous";
       differenceCell.dataset.hourlyField = "difference";
-      percentCell.className = "calculated-cell";
+      percentCell.className = "calculated-cell font-bold tabular-nums [&.negative-value]:text-primary [&.positive-value]:text-chart-previous";
       percentCell.dataset.hourlyField = "percent";
 
       row.appendChild(hourCell);
@@ -1105,7 +1107,7 @@
     table.appendChild(body);
     scroll.appendChild(table);
     const hint = document.createElement("p");
-    hint.className = "scroll-hint";
+    hint.className = "scroll-hint mt-[10px] mb-0 hidden text-[0.8125rem] text-on-surface-variant max-[760px]:block";
     hint.textContent = "Проведите по таблице влево, чтобы увидеть все столбцы.";
     editor.appendChild(scroll);
     editor.appendChild(hint);
@@ -1189,28 +1191,28 @@
     const details = document.createElement("div");
     const detailsId = "day-details-" + currentDate;
 
-    card.className = "day-card";
+    card.className = "day-card group overflow-hidden rounded-md3-md border border-outline-variant bg-surface";
     card.dataset.currentDate = currentDate;
     card.dataset.previousDate = previousDate || "";
-    toggle.className = "day-summary";
+    toggle.className = "day-summary grid min-h-[72px] w-full cursor-pointer grid-cols-[24px_minmax(180px,1.4fr)_minmax(0,3fr)] items-center gap-3 rounded-none border-0 bg-transparent px-4 py-3 text-left text-on-surface hover:bg-primary-container focus-visible:relative focus-visible:z-[1] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary max-[760px]:grid-cols-[20px_minmax(0,1fr)]";
     toggle.type = "button";
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-controls", detailsId);
-    icon.className = "day-summary-toggle-icon";
+    icon.className = "day-summary-toggle-icon text-2xl leading-none text-primary transition-transform group-[.is-open]:rotate-90";
     icon.textContent = "›";
     icon.setAttribute("aria-hidden", "true");
-    title.className = "day-summary-title";
-    dateLabel.className = "day-summary-date";
+    title.className = "day-summary-title min-w-0";
+    dateLabel.className = "day-summary-date block font-extrabold";
     dateLabel.textContent = formatDate(currentDate);
-    comparisonLabel.className = "day-summary-comparison";
+    comparisonLabel.className = "day-summary-comparison mt-[3px] block text-[0.8125rem] text-on-surface-variant";
     comparisonLabel.textContent = "Сравнение: " + (previousDate ? formatDate(previousDate) : "—");
-    values.className = "day-summary-values";
+    values.className = "day-summary-values grid grid-cols-5 gap-2 max-[760px]:col-start-2 max-[760px]:grid-cols-2 max-[760px]:gap-x-[14px] max-[760px]:gap-y-[10px]";
     values.appendChild(createDayMetric("Предыдущий", "previous-total"));
     values.appendChild(createDayMetric("Текущий", "current-total"));
     values.appendChild(createDayMetric("Разница", "difference"));
     values.appendChild(createDayMetric("Изменение", "percent"));
     values.appendChild(createDayMetric("Заполнено", "filled"));
-    details.className = "day-details";
+    details.className = "day-details border-t border-outline-variant bg-surface p-3 max-[760px]:p-2";
     details.id = detailsId;
     details.hidden = true;
 
