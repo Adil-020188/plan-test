@@ -7,33 +7,75 @@
   <title>Сравнение потребления</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
-    @theme { }
+    @theme {
+      --color-primary: #2563EB;
+      --color-on-primary: #FFFFFF;
+      --color-primary-container: #EFF6FF;
+      --color-on-primary-container: #1D4ED8;
+      --color-surface: #F8FAFC;
+      --color-surface-container: #F2F4F7;
+      --color-surface-container-high: #EAECF0;
+      --color-on-surface: #1D2939;
+      --color-on-surface-variant: #475467;
+      --color-outline: #98A2B3;
+      --color-outline-variant: #D0D5DD;
+      --color-error: #B42318;
+      --color-on-error: #FFFFFF;
+      --color-error-container: #FEE4E2;
+      --color-on-error-container: #7A271A;
+      --color-success: #067647;
+      --color-success-container: #ECFDF3;
+      --color-on-success-container: #05603A;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --text-display: clamp(2rem, 4vw, 2.5rem);
+      --text-display--line-height: 1.12;
+      --text-display--letter-spacing: -0.025em;
+      --text-headline: clamp(1.5rem, 3vw, 2rem);
+      --text-headline--line-height: 1.2;
+      --text-title: clamp(1.25rem, 3vw, 1.6rem);
+      --text-title--line-height: 1.2;
+      --text-body: 1rem;
+      --text-body--line-height: 1.5;
+      --text-label: 0.8125rem;
+      --text-label--line-height: 1.25rem;
+
+      --radius-md3-xs: 4px;
+      --radius-md3-sm: 8px;
+      --radius-md3-md: 12px;
+      --radius-md3-lg: 16px;
+      --radius-md3-xl: 28px;
+
+      --shadow-level-1: 0 1px 2px rgb(29 41 57 / 0.08);
+      --shadow-level-2: 0 2px 6px rgb(29 41 57 / 0.12);
+      --shadow-level-3: 0 6px 16px rgb(29 41 57 / 0.14);
+    }
   </style>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="page-shell">
-    <header class="page-header">
-      <p class="eyebrow">Планировщик электроэнергии</p>
-      <h1>Сравнение потребления</h1>
-      <p class="intro">Сравните почасовые объёмы выбранного и предыдущего месяцев.</p>
+<body class="m-0 min-w-80 overflow-x-hidden bg-surface-container font-sans text-body text-on-surface">
+  <div class="page-shell mx-auto w-[calc(100%_-_4rem)] max-w-[1440px] pt-10 pb-16 max-[760px]:w-[calc(100%_-_2.5rem)] max-[760px]:pt-8 max-[760px]:pb-12 max-[420px]:w-[calc(100%_-_2rem)]">
+    <header class="page-header mb-6 max-w-[860px]">
+      <p class="eyebrow mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Планировщик электроэнергии</p>
+      <h1 class="mb-2 text-display font-bold">Сравнение потребления</h1>
+      <p class="intro m-0 text-body text-on-surface-variant">Сравните почасовые объёмы выбранного и предыдущего месяцев.</p>
     </header>
 
     <main>
-    <nav class="section-nav" aria-label="Разделы планировщика">
-      <button class="section-nav-button is-active" type="button" data-view-target="main" aria-pressed="true">Главная</button>
-      <button class="section-nav-button" type="button" data-view-target="analytics" aria-pressed="false">Аналитика</button>
+    <nav class="section-nav flex w-fit gap-2 rounded-md3-md border border-outline-variant bg-surface p-2 shadow-level-1 max-[760px]:w-full" aria-label="Разделы планировщика">
+      <button class="section-nav-button is-active min-h-12 min-w-38 flex-1 cursor-pointer rounded-md3-sm border border-transparent bg-transparent px-4 py-2 text-label font-bold text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:hover:bg-primary max-[760px]:min-w-0" type="button" data-view-target="main" aria-pressed="true">Главная</button>
+      <button class="section-nav-button min-h-12 min-w-38 flex-1 cursor-pointer rounded-md3-sm border border-transparent bg-transparent px-4 py-2 text-label font-bold text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:hover:bg-primary max-[760px]:min-w-0" type="button" data-view-target="analytics" aria-pressed="false">Аналитика</button>
     </nav>
 
-    <section class="panel home-summary-panel" data-view="main" aria-labelledby="home-summary-title">
+    <section class="panel home-summary-panel mt-6 overflow-hidden rounded-md3-lg border border-outline-variant bg-surface p-8 shadow-level-1 max-[760px]:rounded-md3-md max-[760px]:p-6 max-[420px]:rounded-md3-md max-[420px]:p-4" data-view="main" aria-labelledby="home-summary-title">
       <div class="section-heading">
         <div>
-          <p class="step-label">Сводка</p>
-          <h2 id="home-summary-title">Картина месяца</h2>
+          <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Сводка</p>
+          <h2 class="m-0 text-title font-bold" id="home-summary-title">Картина месяца</h2>
         </div>
-        <label class="field-group month-picker" for="main-month">
+        <label class="field-group month-picker flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="main-month">
           <span>Текущий месяц</span>
-          <input id="main-month" type="month">
+          <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" id="main-month" type="month">
         </label>
       </div>
 
@@ -94,15 +136,15 @@
     </section>
 
     <div class="analytics-layout" data-view="analytics" hidden>
-      <section class="panel month-panel" aria-labelledby="month-title">
+      <section class="panel month-panel mt-6 overflow-hidden rounded-md3-lg border border-outline-variant bg-surface p-8 shadow-level-1 max-[760px]:rounded-md3-md max-[760px]:p-6 max-[420px]:rounded-md3-md max-[420px]:p-4" aria-labelledby="month-title">
         <div class="section-heading">
           <div>
-            <p class="step-label">Месяц</p>
-            <h2 id="month-title">Аналитика месяца</h2>
+            <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Месяц</p>
+            <h2 class="m-0 text-title font-bold" id="month-title">Аналитика месяца</h2>
           </div>
-          <label class="field-group month-picker" for="analytics-month">
+          <label class="field-group month-picker flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="analytics-month">
             <span>Текущий месяц</span>
-            <input id="analytics-month" type="month">
+            <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" id="analytics-month" type="month">
           </label>
         </div>
 
@@ -133,24 +175,24 @@
         <section class="month-day-list" id="month-day-list" aria-label="Дни выбранного месяца"></section>
       </section>
 
-      <section class="panel import-panel analytics-import-panel" aria-labelledby="import-title">
+      <section class="panel import-panel analytics-import-panel mt-6 overflow-hidden rounded-md3-lg border border-outline-variant bg-surface p-8 shadow-level-1 max-[760px]:rounded-md3-md max-[760px]:p-6 max-[420px]:rounded-md3-md max-[420px]:p-4" aria-labelledby="import-title">
         <div class="section-heading compact-heading">
           <div>
-            <p class="step-label">Импорт</p>
-            <h2 id="import-title">Импорт почасовых объёмов</h2>
+            <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Импорт</p>
+            <h2 class="m-0 text-title font-bold" id="import-title">Импорт почасовых объёмов</h2>
           </div>
           <p class="unit-note">Первый лист файла .xlsx</p>
         </div>
 
         <div class="import-controls">
-          <label class="field-group" for="xlsx-file">
+          <label class="field-group flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="xlsx-file">
             <span>Файл Excel</span>
-            <input id="xlsx-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+            <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" id="xlsx-file" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
             <small class="field-help">Только .xlsx до 5 МБ · Первый лист · До 1 488 строк</small>
             <small class="field-help">Столбцы: Дата, Час, Объём (кВт*ч)</small>
             <small class="field-help">Месяц определяется по дате каждой строки</small>
           </label>
-          <button class="primary-button" id="check-xlsx" type="button">Проверить файл</button>
+          <button class="primary-button min-h-12 cursor-pointer rounded-md3-sm border border-transparent px-4 py-2 text-label font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant [&amp;.primary-button]:bg-primary [&amp;.primary-button]:text-on-primary [&amp;.primary-button:hover:not(:disabled)]:bg-on-primary-container [&amp;.secondary-button]:border-outline [&amp;.secondary-button]:bg-surface [&amp;.secondary-button]:text-primary [&amp;.secondary-button:hover:not(:disabled)]:bg-primary-container [&amp;.secondary-button:hover:not(:disabled)]:text-on-primary-container" id="check-xlsx" type="button">Проверить файл</button>
         </div>
 
         <p class="workflow-status" id="import-empty-state" role="status" aria-live="polite">
@@ -190,17 +232,17 @@
             <ul id="import-error-list"></ul>
           </div>
           <div class="import-actions">
-            <button class="secondary-button" id="load-xlsx" type="button" disabled>Загрузить объёмы</button>
+            <button class="secondary-button min-h-12 cursor-pointer rounded-md3-sm border border-transparent px-4 py-2 text-label font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant [&amp;.primary-button]:bg-primary [&amp;.primary-button]:text-on-primary [&amp;.primary-button:hover:not(:disabled)]:bg-on-primary-container [&amp;.secondary-button]:border-outline [&amp;.secondary-button]:bg-surface [&amp;.secondary-button]:text-primary [&amp;.secondary-button:hover:not(:disabled)]:bg-primary-container [&amp;.secondary-button:hover:not(:disabled)]:text-on-primary-container" id="load-xlsx" type="button" disabled>Загрузить объёмы</button>
             <p class="field-help" id="import-action-help"></p>
           </div>
         </section>
       </section>
 
-      <section class="panel tariff-panel" aria-labelledby="tariffs-title">
+      <section class="panel tariff-panel mt-6 overflow-hidden rounded-md3-lg border border-outline-variant bg-surface p-8 shadow-level-1 max-[760px]:rounded-md3-md max-[760px]:p-6 max-[420px]:rounded-md3-md max-[420px]:p-4" aria-labelledby="tariffs-title">
         <div class="section-heading compact-heading">
           <div>
-            <p class="step-label">Тариф и НДС</p>
-            <h2 id="tariffs-title">Тарифы месяцев</h2>
+            <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Тариф и НДС</p>
+            <h2 class="m-0 text-title font-bold" id="tariffs-title">Тарифы месяцев</h2>
           </div>
           <p class="unit-note">Исходные значения</p>
         </div>
@@ -209,14 +251,14 @@
           <fieldset class="tariff-card" id="previous-tariffs">
             <legend>Предыдущий месяц</legend>
             <p class="tariff-date" id="previous-tariff-date">—</p>
-            <label class="field-group" for="previous-tariff-without-vat">
+            <label class="field-group flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="previous-tariff-without-vat">
               <span>Тариф без НДС, ₸/кВт*ч</span>
-              <input id="previous-tariff-without-vat" class="tariff-input" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="0" data-period="previous" data-tariff="withoutVat" aria-describedby="previous-tariff-without-vat-error" aria-errormessage="previous-tariff-without-vat-error">
+              <input id="previous-tariff-without-vat" class="tariff-input min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors placeholder:text-on-surface-variant hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="0" data-period="previous" data-tariff="withoutVat" aria-describedby="previous-tariff-without-vat-error" aria-errormessage="previous-tariff-without-vat-error">
               <small class="input-error" id="previous-tariff-without-vat-error"></small>
             </label>
-            <label class="field-group" for="previous-vat">
+            <label class="field-group flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="previous-vat">
               <span>НДС, %</span>
-              <input id="previous-vat" class="tariff-input" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="16" data-period="previous" data-tariff="vat" aria-describedby="previous-vat-error" aria-errormessage="previous-vat-error">
+              <input id="previous-vat" class="tariff-input min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors placeholder:text-on-surface-variant hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="16" data-period="previous" data-tariff="vat" aria-describedby="previous-vat-error" aria-errormessage="previous-vat-error">
               <small class="input-error" id="previous-vat-error"></small>
             </label>
             <dl class="tariff-results" data-period="previous" aria-label="Расчёт предыдущего месяца">
@@ -242,14 +284,14 @@
           <fieldset class="tariff-card" id="current-tariffs">
             <legend>Текущий месяц</legend>
             <p class="tariff-date" id="current-tariff-date">—</p>
-            <label class="field-group" for="current-tariff-without-vat">
+            <label class="field-group flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="current-tariff-without-vat">
               <span>Тариф без НДС, ₸/кВт*ч</span>
-              <input id="current-tariff-without-vat" class="tariff-input" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="0" data-period="current" data-tariff="withoutVat" aria-describedby="current-tariff-without-vat-error" aria-errormessage="current-tariff-without-vat-error">
+              <input id="current-tariff-without-vat" class="tariff-input min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors placeholder:text-on-surface-variant hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="0" data-period="current" data-tariff="withoutVat" aria-describedby="current-tariff-without-vat-error" aria-errormessage="current-tariff-without-vat-error">
               <small class="input-error" id="current-tariff-without-vat-error"></small>
             </label>
-            <label class="field-group" for="current-vat">
+            <label class="field-group flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="current-vat">
               <span>НДС, %</span>
-              <input id="current-vat" class="tariff-input" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="16" data-period="current" data-tariff="vat" aria-describedby="current-vat-error" aria-errormessage="current-vat-error">
+              <input id="current-vat" class="tariff-input min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors placeholder:text-on-surface-variant hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="16" data-period="current" data-tariff="vat" aria-describedby="current-vat-error" aria-errormessage="current-vat-error">
               <small class="input-error" id="current-vat-error"></small>
             </label>
             <dl class="tariff-results" data-period="current" aria-label="Расчёт текущего месяца">
@@ -274,11 +316,11 @@
         </div>
       </section>
 
-      <section class="panel forecast-panel analytics-forecast-panel" aria-labelledby="forecast-title">
+      <section class="panel forecast-panel analytics-forecast-panel mt-6 overflow-hidden rounded-md3-lg border border-outline-variant bg-surface p-8 shadow-level-1 max-[760px]:rounded-md3-md max-[760px]:p-6 max-[420px]:rounded-md3-md max-[420px]:p-4" aria-labelledby="forecast-title">
         <div class="section-heading compact-heading">
           <div>
-            <p class="step-label">Планирование</p>
-            <h2 id="forecast-title">Прогноз</h2>
+            <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Планирование</p>
+            <h2 class="m-0 text-title font-bold" id="forecast-title">Прогноз</h2>
           </div>
           <p class="unit-note">24 часа на двое суток</p>
         </div>
@@ -301,7 +343,7 @@
         <p class="forecast-warning" id="forecast-warning" role="status" aria-live="polite"></p>
 
         <div class="forecast-actions">
-          <button class="primary-button" id="calculate-forecast" type="button">Рассчитать прогноз</button>
+          <button class="primary-button min-h-12 cursor-pointer rounded-md3-sm border border-transparent bg-primary px-4 py-2 text-label font-bold text-on-primary transition-colors hover:bg-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant" id="calculate-forecast" type="button">Рассчитать прогноз</button>
           <p class="field-help">Расчёт не изменяет фактические объёмы.</p>
         </div>
         <p class="forecast-result-message" id="forecast-result-message" role="status" aria-live="polite">
@@ -310,11 +352,11 @@
         <section class="forecast-results" id="forecast-results" aria-label="Результаты прогноза" hidden></section>
       </section>
 
-      <section class="panel clear-panel analytics-clear-panel" aria-labelledby="clear-title">
+      <section class="panel clear-panel analytics-clear-panel mt-6 overflow-hidden rounded-md3-lg border border-outline-variant bg-surface p-8 shadow-level-1 max-[760px]:rounded-md3-md max-[760px]:p-6 max-[420px]:rounded-md3-md max-[420px]:p-4" aria-labelledby="clear-title">
         <div class="section-heading compact-heading">
           <div>
-            <p class="step-label">Очистка</p>
-            <h2 id="clear-title">Очистить почасовые объёмы</h2>
+            <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Очистка</p>
+            <h2 class="m-0 text-title font-bold" id="clear-title">Очистить почасовые объёмы</h2>
           </div>
           <p class="unit-note">Очистка требует подтверждения</p>
         </div>
@@ -324,12 +366,12 @@
             <h3 id="clear-date-title">Конкретная дата</h3>
             <p>Очистятся только 24 часа указанной даты.</p>
             <div class="clear-controls">
-              <label class="field-group" for="clear-date">
+              <label class="field-group flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="clear-date">
                 <span>Дата</span>
-                <input id="clear-date" type="date" aria-describedby="clear-date-error" aria-errormessage="clear-date-error">
+                <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" id="clear-date" type="date" aria-describedby="clear-date-error" aria-errormessage="clear-date-error">
                 <small class="input-error" id="clear-date-error"></small>
               </label>
-              <button class="danger-button" id="clear-date-button" type="button">Очистить дату</button>
+              <button class="danger-button min-h-12 cursor-pointer rounded-md3-sm border border-transparent bg-error px-4 py-2 text-label font-bold text-on-error transition-colors hover:bg-on-error-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant" id="clear-date-button" type="button">Очистить дату</button>
             </div>
             <p class="clear-message" id="clear-date-message" role="status" aria-live="polite" hidden></p>
           </section>
@@ -338,15 +380,15 @@
             <h3 id="clear-month-title">Целый месяц</h3>
             <p>Тарифы, НДС и остальные месяцы сохранятся.</p>
             <div class="clear-controls">
-              <label class="field-group" for="clear-month-scope">
+              <label class="field-group flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="clear-month-scope">
                 <span>Месяц</span>
-                <select id="clear-month-scope" aria-describedby="clear-month-error" aria-errormessage="clear-month-error">
+                <select class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error" id="clear-month-scope" aria-describedby="clear-month-error" aria-errormessage="clear-month-error">
                   <option value="current">Выбранный месяц</option>
                   <option value="previous">Предыдущий месяц</option>
                 </select>
                 <small class="input-error" id="clear-month-error"></small>
               </label>
-              <button class="danger-button" id="clear-month-button" type="button">Очистить месяц</button>
+              <button class="danger-button min-h-12 cursor-pointer rounded-md3-sm border border-transparent bg-error px-4 py-2 text-label font-bold text-on-error transition-colors hover:bg-on-error-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant" id="clear-month-button" type="button">Очистить месяц</button>
             </div>
             <p class="clear-message" id="clear-month-message" role="status" aria-live="polite" hidden></p>
           </section>
@@ -354,11 +396,11 @@
       </section>
     </div>
 
-    <section class="panel about-panel" aria-labelledby="about-title">
+    <section class="panel about-panel mt-6 overflow-hidden rounded-md3-lg border border-outline-variant bg-surface p-8 shadow-level-1 max-[760px]:rounded-md3-md max-[760px]:p-6 max-[420px]:rounded-md3-md max-[420px]:p-4" aria-labelledby="about-title">
       <div class="section-heading compact-heading">
         <div>
-          <p class="step-label">Планировщик</p>
-          <h2 id="about-title">О проекте</h2>
+          <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Планировщик</p>
+          <h2 class="m-0 text-title font-bold" id="about-title">О проекте</h2>
         </div>
       </div>
 
@@ -381,7 +423,7 @@
     </section>
     </main>
 
-    <footer class="visually-hidden">Данные планировщика хранятся только в этом браузере.</footer>
+    <footer class="visually-hidden sr-only">Данные планировщика хранятся только в этом браузере.</footer>
   </div>
 
   <script src="script.js"></script>

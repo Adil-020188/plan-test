@@ -1002,7 +1002,7 @@
     const stored = getStoredVolume(recordDate, hour);
     const periodLabel = period === "previous" ? "предыдущего" : "текущего";
     const errorId = "volume-error-" + recordDate + "-" + hour;
-    input.className = "volume-input";
+    input.className = "volume-input min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors placeholder:text-on-surface-variant hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant aria-invalid:border-error aria-invalid:bg-error-container aria-invalid:focus:outline-error";
     input.type = "text";
     input.inputMode = "decimal";
     input.autocomplete = "off";
