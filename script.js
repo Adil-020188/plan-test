@@ -796,6 +796,7 @@
     const heading = document.createElement("button");
     const title = document.createElement("span");
     const action = document.createElement("span");
+    const tableScroll = document.createElement("div");
     const table = document.createElement("table");
     const head = document.createElement("thead");
     const headRow = document.createElement("tr");
@@ -805,14 +806,15 @@
     let total = 0;
 
     card.className = "forecast-result-card min-w-0 overflow-hidden rounded-md3-lg border border-outline-variant bg-surface";
-    heading.className = "forecast-result-card-heading flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 border-0 border-b border-outline-variant bg-primary-container p-4 text-left font-[inherit] text-on-surface hover:bg-surface-container-high focus-visible:relative focus-visible:z-[1] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary max-[760px]:p-[14px]";
+    heading.className = "forecast-result-card-heading flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 border-0 border-b border-outline-variant bg-primary-container p-[14px] text-left font-[inherit] text-on-surface hover:bg-surface-container-high focus-visible:relative focus-visible:z-[1] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary md:p-4";
     heading.type = "button";
     heading.setAttribute("aria-expanded", "true");
     title.textContent = formatDate(day.date);
     title.className = "forecast-result-card-title text-body font-extrabold";
     action.textContent = "Скрыть 24 часа";
     action.className = "forecast-result-card-action text-right text-[0.82rem] font-bold text-on-surface-variant";
-    table.className = "forecast-result-table w-full min-w-0 table-fixed border-separate border-spacing-0 [&_th]:h-14 [&_td]:h-14 [&_th]:border-r [&_td]:border-r [&_th]:border-b [&_td]:border-b [&_th]:border-outline-variant [&_td]:border-outline-variant [&_th]:px-3 [&_td]:px-3 [&_th]:py-1.5 [&_td]:py-1.5 [&_th]:whitespace-normal [&_td]:whitespace-normal [&_th:last-child]:border-r-0 [&_td:last-child]:border-r-0 [&_thead_th]:h-16 [&_thead_th]:bg-surface-container [&_thead_th]:text-center [&_thead_th]:text-[0.84rem] [&_thead_th]:text-on-surface-variant [&_tbody_th]:bg-surface [&_tbody_th]:text-left [&_tbody_th]:text-on-surface-variant [&_tbody_td]:text-right [&_tbody_td]:font-extrabold [&_tbody_td]:tabular-nums [&_tfoot_th]:border-b-0 [&_tfoot_td]:border-b-0 [&_tfoot_th]:bg-primary-container [&_tfoot_td]:bg-primary-container [&_tfoot_th]:font-extrabold [&_tfoot_td]:font-extrabold [&_tfoot_td]:tabular-nums [&_th:first-child]:w-[45%] [&_th:first-child]:text-left [&_td:first-child]:w-[45%] [&_td:first-child]:text-left [&_th:nth-child(2)]:w-[55%] [&_td:nth-child(2)]:w-[55%] max-[760px]:[&_th]:h-[52px] max-[760px]:[&_td]:h-[52px] max-[760px]:[&_th]:px-2 max-[760px]:[&_td]:px-2 max-[760px]:[&_th]:text-[0.84rem] max-[760px]:[&_td]:text-[0.84rem]";
+    tableScroll.className = "forecast-result-table-scroll w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain [scrollbar-color:var(--color-primary)_var(--color-surface-container-high)] [touch-action:pan-x_pan-y]";
+    table.className = "forecast-result-table min-w-[480px] table-fixed border-separate border-spacing-0 [&_th]:h-[52px] [&_td]:h-[52px] [&_th]:border-r [&_td]:border-r [&_th]:border-b [&_td]:border-b [&_th]:border-outline-variant [&_td]:border-outline-variant [&_th]:px-2 [&_td]:px-2 [&_th]:py-1.5 [&_td]:py-1.5 [&_th]:text-[0.84rem] [&_td]:text-[0.84rem] [&_th]:whitespace-normal [&_td]:whitespace-normal [&_th:last-child]:border-r-0 [&_td:last-child]:border-r-0 [&_thead_th]:h-16 [&_thead_th]:bg-surface-container [&_thead_th]:text-center [&_thead_th]:text-on-surface-variant [&_tbody_th]:bg-surface [&_tbody_th]:text-left [&_tbody_th]:text-on-surface-variant [&_tbody_td]:text-right [&_tbody_td]:font-extrabold [&_tbody_td]:tabular-nums [&_tfoot_th]:border-b-0 [&_tfoot_td]:border-b-0 [&_tfoot_th]:bg-primary-container [&_tfoot_td]:bg-primary-container [&_tfoot_th]:font-extrabold [&_tfoot_td]:font-extrabold [&_tfoot_td]:tabular-nums [&_th:first-child]:w-[45%] [&_th:first-child]:text-left [&_td:first-child]:w-[45%] [&_td:first-child]:text-left [&_th:nth-child(2)]:w-[55%] [&_td:nth-child(2)]:w-[55%] md:[&_th]:h-14 md:[&_td]:h-14 md:[&_th]:px-3 md:[&_td]:px-3 md:[&_th]:text-base md:[&_td]:text-base";
     body.id = "forecast-hours-" + day.date;
     heading.setAttribute("aria-controls", body.id);
 
@@ -851,7 +853,8 @@
     heading.appendChild(title);
     heading.appendChild(action);
     card.appendChild(heading);
-    card.appendChild(table);
+    tableScroll.appendChild(table);
+    card.appendChild(tableScroll);
     heading.addEventListener("click", function () {
       const isExpanded = heading.getAttribute("aria-expanded") === "true";
       heading.setAttribute("aria-expanded", String(!isExpanded));
@@ -1053,7 +1056,7 @@
       { title: "Изменение, %", date: null }
     ];
 
-    scroll.className = "table-scroll day-table-scroll m-0 w-full overflow-x-auto rounded-md3-lg border border-outline-variant outline-none [scrollbar-color:var(--color-primary)_var(--color-surface-container-high)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    scroll.className = "table-scroll day-table-scroll m-0 w-full max-w-full overflow-x-auto overscroll-x-contain rounded-md3-lg border border-outline-variant outline-none [scrollbar-color:var(--color-primary)_var(--color-surface-container-high)] [touch-action:pan-x_pan-y] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
     scroll.tabIndex = 0;
     scroll.setAttribute("aria-label", "Почасовые объёмы за " + formatDate(currentDate));
 
