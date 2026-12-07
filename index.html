@@ -56,7 +56,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="m-0 min-w-80 overflow-x-hidden bg-surface-container font-sans text-body text-on-surface">
-  <div class="page-shell mx-auto w-[calc(100%_-_4rem)] max-w-[1440px] pt-10 pb-16 max-[760px]:w-[calc(100%_-_2.5rem)] max-[760px]:pt-8 max-[760px]:pb-12 max-[420px]:w-[calc(100%_-_2rem)]">
+  <div class="page-shell mx-auto w-[calc(100%_-_2rem)] max-w-[1440px] pt-8 pb-12 sm:w-[calc(100%_-_2.5rem)] sm:pt-8 sm:pb-12 md:w-[calc(100%_-_3rem)] md:pt-10 md:pb-16 lg:w-[calc(100%_-_4rem)]">
     <header class="page-header mb-6 max-w-[860px]">
       <p class="eyebrow mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Планировщик электроэнергии</p>
       <h1 class="mb-2 text-display font-bold">Сравнение потребления</h1>
@@ -64,9 +64,9 @@
     </header>
 
     <main>
-    <nav class="section-nav flex w-fit gap-2 rounded-md3-md border border-outline-variant bg-surface p-2 shadow-level-1 max-[760px]:w-full" aria-label="Разделы планировщика">
-      <button class="section-nav-button is-active min-h-12 min-w-38 flex-1 cursor-pointer rounded-md3-sm border border-transparent bg-transparent px-4 py-2 text-label font-bold text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:hover:bg-primary max-[760px]:min-w-0" type="button" data-view-target="main" aria-pressed="true">Главная</button>
-      <button class="section-nav-button min-h-12 min-w-38 flex-1 cursor-pointer rounded-md3-sm border border-transparent bg-transparent px-4 py-2 text-label font-bold text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:hover:bg-primary max-[760px]:min-w-0" type="button" data-view-target="analytics" aria-pressed="false">Аналитика</button>
+    <nav class="section-nav flex w-full gap-2 rounded-md3-md border border-outline-variant bg-surface p-2 shadow-level-1 sm:w-fit md:w-full lg:w-fit" aria-label="Разделы планировщика">
+      <button class="section-nav-button is-active min-h-12 min-w-0 flex-1 cursor-pointer rounded-md3-sm border border-transparent bg-transparent px-4 py-2 text-label font-bold text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:hover:bg-primary sm:min-w-38" type="button" data-view-target="main" aria-pressed="true">Главная</button>
+      <button class="section-nav-button min-h-12 min-w-0 flex-1 cursor-pointer rounded-md3-sm border border-transparent bg-transparent px-4 py-2 text-label font-bold text-on-surface-variant transition-colors hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:hover:bg-primary sm:min-w-38" type="button" data-view-target="analytics" aria-pressed="false">Аналитика</button>
     </nav>
 
     <section class="panel home-summary-panel mt-6 overflow-hidden rounded-md3-lg border border-outline-variant bg-surface p-8 shadow-level-1 max-[760px]:rounded-md3-md max-[760px]:p-6 max-[420px]:rounded-md3-md max-[420px]:p-4" data-view="main" aria-labelledby="home-summary-title">
