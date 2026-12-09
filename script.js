@@ -1,6 +1,15 @@
 (function () {
   "use strict";
 
+  const adviceList = [
+    "Проверьте объёмы по каждому часу перед подачей заявки.",
+    "Сверьте прогноз с фактическим потреблением за последние дни.",
+    "Учитывайте тарифы без НДС и с НДС отдельно.",
+    "Заранее проверьте данные на ближайшие одни-двое суток.",
+    "Сохраните расчёт после проверки всех введённых значений.",
+    "Мой совет: перепроверяйте сумму без НДС и с НДС."
+  ];
+
   const STORAGE_KEY = "energyPlannerComparisonV1";
   const HOUR_COUNT = 24;
   const DISPLAY_VOLUME_DECIMALS = 6;
@@ -16,6 +25,7 @@
     views: Array.from(document.querySelectorAll("[data-view]")),
     greeting: document.querySelector("#greeting"),
     dailyAdvice: document.querySelector("#daily-advice"),
+    nextTip: document.querySelector("#next-tip"),
     mainMonth: document.querySelector("#main-month"),
     analyticsMonth: document.querySelector("#analytics-month"),
     homeCurrentTotal: document.querySelector("#home-current-total"),
@@ -74,18 +84,11 @@
   let state = readState();
   let pendingImport = null;
   let forecastPreview = null;
+  let tipIndex = 0;
 
   // Показывает приветствие по времени и случайный совет дня.
   function showGreeting() {
     const currentHour = new Date().getHours();
-    const adviceList = [
-      "Проверьте объёмы по каждому часу перед подачей заявки.",
-      "Сверьте прогноз с фактическим потреблением за последние дни.",
-      "Учитывайте тарифы без НДС и с НДС отдельно.",
-      "Заранее проверьте данные на ближайшие одни-двое суток.",
-      "Сохраните расчёт после проверки всех введённых значений.",
-      "Мой совет: перепроверяйте сумму без НДС и с НДС."
-    ];
     let greetingText;
 
     if (currentHour < 12) {
@@ -96,9 +99,20 @@
       greetingText = "Добрый вечер";
     }
 
-    const adviceIndex = Math.floor(Math.random() * adviceList.length);
+    tipIndex = Math.floor(Math.random() * adviceList.length);
     elements.greeting.textContent = greetingText;
-    elements.dailyAdvice.textContent = "Совет дня: " + adviceList[adviceIndex];
+    elements.dailyAdvice.textContent = "Совет дня: " + adviceList[tipIndex];
+  }
+
+  // Показывает следующий совет по порядку.
+  function showNextTip() {
+    tipIndex = tipIndex + 1;
+
+    if (tipIndex >= adviceList.length) {
+      tipIndex = 0;
+    }
+
+    elements.dailyAdvice.textContent = "Совет дня: " + adviceList[tipIndex];
   }
 
   function showView(viewName) {
@@ -2449,6 +2463,7 @@
 
   function initialize() {
     showGreeting();
+    elements.nextTip.addEventListener("click", showNextTip);
     elements.viewButtons.forEach(function (button) {
       button.addEventListener("click", function () {
         showView(button.dataset.viewTarget);
