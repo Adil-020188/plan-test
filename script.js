@@ -69,6 +69,8 @@
     importErrors: document.querySelector("#import-errors"),
     importErrorList: document.querySelector("#import-error-list"),
     importActionHelp: document.querySelector("#import-action-help"),
+    aboutToggle: document.querySelector("#about-toggle"),
+    aboutContent: document.querySelector("#about-content"),
     clearDate: document.querySelector("#clear-date"),
     clearDateError: document.querySelector("#clear-date-error"),
     clearDateButton: document.querySelector("#clear-date-button"),
@@ -113,6 +115,21 @@
     }
 
     elements.dailyAdvice.textContent = "Совет дня: " + adviceList[tipIndex];
+  }
+
+  // Сворачивает и разворачивает содержимое раздела «О проекте».
+  function toggleAboutSection() {
+    const isExpanded = elements.aboutToggle.getAttribute("aria-expanded") === "true";
+
+    if (isExpanded) {
+      elements.aboutContent.hidden = true;
+      elements.aboutToggle.textContent = "Развернуть";
+      elements.aboutToggle.setAttribute("aria-expanded", "false");
+    } else {
+      elements.aboutContent.hidden = false;
+      elements.aboutToggle.textContent = "Свернуть";
+      elements.aboutToggle.setAttribute("aria-expanded", "true");
+    }
   }
 
   function showView(viewName) {
@@ -2464,6 +2481,7 @@
   function initialize() {
     showGreeting();
     elements.nextTip.addEventListener("click", showNextTip);
+    elements.aboutToggle.addEventListener("click", toggleAboutSection);
     elements.viewButtons.forEach(function (button) {
       button.addEventListener("click", function () {
         showView(button.dataset.viewTarget);
