@@ -137,8 +137,8 @@
       </section>
     </section>
 
-    <div class="analytics-layout mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-6 [&>.panel]:mt-0 [&>.panel]:min-w-0" data-view="analytics" hidden>
-      <section class="panel month-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8" aria-labelledby="month-title">
+    <div class="analytics-layout mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] [&>.panel]:mt-0 [&>.panel]:min-w-0" data-view="analytics" hidden>
+      <section class="panel month-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8 lg:col-span-2" aria-labelledby="month-title">
         <div class="section-heading mb-6 flex flex-col items-start justify-between gap-[10px] md:flex-row md:items-center md:gap-5">
           <div>
             <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Месяц</p>
@@ -177,7 +177,7 @@
         <section class="month-day-list grid gap-[10px]" id="month-day-list" aria-label="Дни выбранного месяца"></section>
       </section>
 
-      <section class="panel import-panel analytics-import-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8" aria-labelledby="import-title">
+      <section class="panel import-panel analytics-import-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8 lg:col-start-1 lg:row-start-2" aria-labelledby="import-title">
         <div class="section-heading compact-heading mb-6 flex flex-col items-start justify-between gap-[10px] md:flex-row md:items-end md:gap-5">
           <div>
             <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Импорт</p>
@@ -240,7 +240,7 @@
         </section>
       </section>
 
-      <section class="panel tariff-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8" aria-labelledby="tariffs-title">
+      <section class="panel tariff-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8 lg:col-span-2 lg:row-start-3" aria-labelledby="tariffs-title">
         <div class="section-heading compact-heading mb-6 flex flex-col items-start justify-between gap-[10px] md:flex-row md:items-end md:gap-5">
           <div>
             <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Тариф и НДС</p>
@@ -318,7 +318,7 @@
         </div>
       </section>
 
-      <section class="panel forecast-panel analytics-forecast-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8" aria-labelledby="forecast-title">
+      <section class="panel forecast-panel analytics-forecast-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8 lg:col-span-2 lg:row-start-4" aria-labelledby="forecast-title">
         <div class="section-heading compact-heading mb-6 flex flex-col items-start justify-between gap-[10px] md:flex-row md:items-end md:gap-5">
           <div>
             <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Планирование</p>
@@ -354,7 +354,7 @@
         <section class="forecast-results mt-[18px] grid grid-cols-1 gap-4 md:grid-cols-2" id="forecast-results" aria-label="Результаты прогноза" hidden></section>
       </section>
 
-      <section class="panel clear-panel analytics-clear-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8" aria-labelledby="clear-title">
+      <section class="panel clear-panel analytics-clear-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8 lg:col-start-2 lg:row-start-2" aria-labelledby="clear-title">
         <div class="section-heading compact-heading mb-6 flex flex-col items-start justify-between gap-[10px] md:flex-row md:items-end md:gap-5">
           <div>
             <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Очистка</p>
@@ -363,7 +363,7 @@
           <p class="unit-note mb-0.5 text-[0.88rem] text-on-surface-variant">Очистка требует подтверждения</p>
         </div>
 
-        <div class="clear-options grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div class="clear-options grid grid-cols-1 gap-4">
           <section class="clear-option min-w-0 rounded-md3-lg border border-outline-variant bg-surface-container p-[18px]" aria-labelledby="clear-date-title">
             <h3 class="mt-0 mb-1 text-body" id="clear-date-title">Конкретная дата</h3>
             <p class="mb-4 text-[0.84rem] text-on-surface-variant">Очистятся только 24 часа указанной даты.</p>
