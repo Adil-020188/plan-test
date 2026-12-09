@@ -14,6 +14,8 @@
   const elements = {
     viewButtons: Array.from(document.querySelectorAll("[data-view-target]")),
     views: Array.from(document.querySelectorAll("[data-view]")),
+    greeting: document.querySelector("#greeting"),
+    dailyAdvice: document.querySelector("#daily-advice"),
     mainMonth: document.querySelector("#main-month"),
     analyticsMonth: document.querySelector("#analytics-month"),
     homeCurrentTotal: document.querySelector("#home-current-total"),
@@ -72,6 +74,32 @@
   let state = readState();
   let pendingImport = null;
   let forecastPreview = null;
+
+  // Показывает приветствие по времени и случайный совет дня.
+  function showGreeting() {
+    const currentHour = new Date().getHours();
+    const adviceList = [
+      "Проверьте объёмы по каждому часу перед подачей заявки.",
+      "Сверьте прогноз с фактическим потреблением за последние дни.",
+      "Учитывайте тарифы без НДС и с НДС отдельно.",
+      "Заранее проверьте данные на ближайшие одни-двое суток.",
+      "Сохраните расчёт после проверки всех введённых значений.",
+      "Мой совет: перепроверяйте сумму без НДС и с НДС."
+    ];
+    let greetingText;
+
+    if (currentHour < 12) {
+      greetingText = "Доброе утро";
+    } else if (currentHour < 18) {
+      greetingText = "Добрый день";
+    } else {
+      greetingText = "Добрый вечер";
+    }
+
+    const adviceIndex = Math.floor(Math.random() * adviceList.length);
+    elements.greeting.textContent = greetingText;
+    elements.dailyAdvice.textContent = "Совет дня: " + adviceList[adviceIndex];
+  }
 
   function showView(viewName) {
     const safeView = viewName === "analytics" ? "analytics" : "main";
@@ -2418,6 +2446,7 @@
   }
 
   function initialize() {
+    showGreeting();
     elements.viewButtons.forEach(function (button) {
       button.addEventListener("click", function () {
         showView(button.dataset.viewTarget);
