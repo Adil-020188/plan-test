@@ -1205,6 +1205,8 @@
     } else if (trimmed !== "") {
       input.setAttribute("aria-invalid", "true");
       error.textContent = "Введите 0 или положительное число";
+      const stored = getStoredVolume(input.dataset.recordDate, Number(input.dataset.hour));
+      input.value = stored === null ? "" : String(stored).replace(".", ",");
       return;
     }
     input.removeAttribute("aria-invalid");
