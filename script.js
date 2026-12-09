@@ -1836,6 +1836,7 @@
       error.textContent = input.dataset.tariff === "vat"
         ? "Введите НДС: 0 или больше"
         : "Введите тариф: 0 или больше";
+      input.value = formatRate(tariff[input.dataset.tariff]);
       return;
     }
 
