@@ -441,22 +441,26 @@
         </div>
       </div>
 
-      <form class="grid max-w-2xl gap-4" id="feedback-form">
+      <form class="grid max-w-2xl gap-4" id="feedback-form" novalidate>
         <label class="flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="feedback-name">
           <span>Имя</span>
-          <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-name" type="text">
+          <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-name" type="text" required maxlength="100" aria-describedby="feedback-name-error">
+          <p class="m-0 text-label font-normal text-error" id="feedback-name-error" hidden></p>
         </label>
         <label class="flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="feedback-email">
           <span>E-mail</span>
-          <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-email" type="email">
+          <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-email" type="email" maxlength="254" aria-describedby="feedback-email-error">
+          <p class="m-0 text-label font-normal text-error" id="feedback-email-error" hidden></p>
         </label>
         <label class="flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="feedback-phone">
           <span>Номер</span>
-          <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-phone" type="tel">
+          <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-phone" type="tel" maxlength="18" inputmode="tel" aria-describedby="feedback-phone-error">
+          <p class="m-0 text-label font-normal text-error" id="feedback-phone-error" hidden></p>
         </label>
         <label class="flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="feedback-message">
           <span>Сообщение</span>
-          <textarea class="min-h-28 w-full resize-y rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-message" rows="4"></textarea>
+          <textarea class="min-h-28 w-full resize-y rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-message" rows="4" maxlength="300" aria-describedby="feedback-message-error"></textarea>
+          <p class="m-0 text-label font-normal text-error" id="feedback-message-error" hidden></p>
         </label>
         <button class="min-h-12 w-full cursor-pointer rounded-md3-sm border border-transparent bg-primary px-4 py-2 text-label font-bold text-on-primary transition-colors hover:bg-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-fit" type="submit">Отправить</button>
         <p class="m-0 rounded-md3-sm bg-success-container px-4 py-3 font-semibold text-on-success-container" id="feedback-status" role="status" aria-live="polite" hidden>Спасибо, сообщение получено</p>
