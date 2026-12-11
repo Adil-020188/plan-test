@@ -72,6 +72,14 @@
     aboutToggle: document.querySelector("#about-toggle"),
     aboutContent: document.querySelector("#about-content"),
     feedbackForm: document.querySelector("#feedback-form"),
+    feedbackName: document.querySelector("#feedback-name"),
+    feedbackNameError: document.querySelector("#feedback-name-error"),
+    feedbackEmail: document.querySelector("#feedback-email"),
+    feedbackEmailError: document.querySelector("#feedback-email-error"),
+    feedbackPhone: document.querySelector("#feedback-phone"),
+    feedbackPhoneError: document.querySelector("#feedback-phone-error"),
+    feedbackMessage: document.querySelector("#feedback-message"),
+    feedbackMessageError: document.querySelector("#feedback-message-error"),
     feedbackStatus: document.querySelector("#feedback-status"),
     clearDate: document.querySelector("#clear-date"),
     clearDateError: document.querySelector("#clear-date-error"),
@@ -134,9 +142,181 @@
     }
   }
 
-  // Показывает подтверждение обратной связи и очищает поля формы.
+  // Показывает или скрывает ошибку конкретного поля обратной связи.
+  function setFeedbackError(field, errorElement, message) {
+    errorElement.textContent = message;
+    errorElement.hidden = message === "";
+    field.setAttribute("aria-invalid", String(message !== ""));
+  }
+
+  // Проверяет имя и фамилию в форме обратной связи.
+  function validateFeedbackName() {
+    const value = elements.feedbackName.value.trim();
+
+    if (value === "") {
+      setFeedbackError(elements.feedbackName, elements.feedbackNameError, "Введите имя и фамилию.");
+      return false;
+    }
+
+    if (value.length > 100) {
+      setFeedbackError(elements.feedbackName, elements.feedbackNameError, "Имя не должно быть длиннее 100 символов.");
+      return false;
+    }
+
+    if (!/^\p{L}+(?:-\p{L}+)?(?: +\p{L}+(?:-\p{L}+)?)?$/u.test(value)) {
+      setFeedbackError(elements.feedbackName, elements.feedbackNameError, "Имя может содержать только буквы, пробелы и дефис.");
+      return false;
+    }
+
+    setFeedbackError(elements.feedbackName, elements.feedbackNameError, "");
+    return true;
+  }
+
+  // Проверяет адрес e-mail в форме обратной связи.
+  function validateFeedbackEmail() {
+    const value = elements.feedbackEmail.value.trim();
+
+    if (value === "") {
+      setFeedbackError(elements.feedbackEmail, elements.feedbackEmailError, "");
+      return true;
+    }
+
+    if (/\s/.test(value)) {
+      setFeedbackError(elements.feedbackEmail, elements.feedbackEmailError, "E-mail не должен содержать пробелы.");
+      return false;
+    }
+
+    if (value.length > 254) {
+      setFeedbackError(elements.feedbackEmail, elements.feedbackEmailError, "E-mail не должен быть длиннее 254 символов.");
+      return false;
+    }
+
+    if (!value.includes("@")) {
+      setFeedbackError(elements.feedbackEmail, elements.feedbackEmailError, "Введите корректный e-mail с символом @.");
+      return false;
+    }
+
+    const emailParts = value.split("@");
+    if (emailParts.length !== 2 || emailParts[0] === "" || emailParts[1] === "") {
+      setFeedbackError(elements.feedbackEmail, elements.feedbackEmailError, "Введите e-mail с именем и доменом.");
+      return false;
+    }
+
+    const localPart = emailParts[0];
+    const domain = emailParts[1];
+    const domainParts = domain.split(".");
+    const validLocalPart = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(localPart)
+      && !localPart.startsWith(".")
+      && !localPart.endsWith(".")
+      && !localPart.includes("..");
+    const validDomain = domainParts.length >= 2
+      && domainParts.every(function (part) {
+        return /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(part);
+      });
+
+    if (!validLocalPart || !validDomain) {
+      setFeedbackError(elements.feedbackEmail, elements.feedbackEmailError, "Введите корректный e-mail.");
+      return false;
+    }
+
+    setFeedbackError(elements.feedbackEmail, elements.feedbackEmailError, "");
+    return true;
+  }
+
+  // Проверяет номер телефона в форме обратной связи.
+  function validateFeedbackPhone() {
+    const value = elements.feedbackPhone.value.trim();
+
+    if (value === "") {
+      setFeedbackError(elements.feedbackPhone, elements.feedbackPhoneError, "");
+      return true;
+    }
+
+    if (!/^[+\d\s()-]+$/.test(value)) {
+      setFeedbackError(elements.feedbackPhone, elements.feedbackPhoneError, "Телефон может содержать только цифры.");
+      return false;
+    }
+
+    const digits = value.replace(/[+\s()-]/g, "");
+    if (digits.length > 11) {
+      setFeedbackError(elements.feedbackPhone, elements.feedbackPhoneError, "Номер телефона не должен содержать больше 11 цифр.");
+      return false;
+    }
+
+    if (digits.length < 11) {
+      setFeedbackError(elements.feedbackPhone, elements.feedbackPhoneError, "Введите номер телефона из 11 цифр.");
+      return false;
+    }
+
+    setFeedbackError(elements.feedbackPhone, elements.feedbackPhoneError, "");
+    return true;
+  }
+
+  // Форматирует номер телефона по маске +7 (XXX) XXX XX XX.
+  function formatFeedbackPhone() {
+    const digits = elements.feedbackPhone.value.replace(/\D/g, "").slice(0, 11);
+    let formattedValue = "";
+
+    if (digits.length > 0) {
+      const phoneDigits = digits[0] === "8" ? "7" + digits.slice(1) : digits;
+      formattedValue = "+7";
+
+      if (phoneDigits.length > 1) {
+        formattedValue += " (" + phoneDigits.slice(1, 4);
+      }
+      if (phoneDigits.length >= 4) {
+        formattedValue += ") " + phoneDigits.slice(4, 7);
+      }
+      if (phoneDigits.length >= 7) {
+        formattedValue += " " + phoneDigits.slice(7, 9);
+      }
+      if (phoneDigits.length >= 9) {
+        formattedValue += " " + phoneDigits.slice(9, 11);
+      }
+    }
+
+    elements.feedbackPhone.value = formattedValue;
+  }
+
+  // Проверяет длину сообщения в форме обратной связи.
+  function validateFeedbackMessage() {
+    const value = elements.feedbackMessage.value;
+    const profanityPattern = /(?:бля|блядь|ебать|ебан|ебал|ебу|ебись|ебло|хуй|хуйн|пизд|пиздец|сука|сучка|мудак|дебил)/iu;
+
+    if (profanityPattern.test(value)) {
+      setFeedbackError(elements.feedbackMessage, elements.feedbackMessageError, "Уберите нецензурные слова из сообщения.");
+      return false;
+    }
+
+    if (value.length > 300) {
+      setFeedbackError(elements.feedbackMessage, elements.feedbackMessageError, "Сообщение не должно быть длиннее 300 символов.");
+      return false;
+    }
+
+    setFeedbackError(elements.feedbackMessage, elements.feedbackMessageError, "");
+    return true;
+  }
+
+  // Проверяет форму обратной связи и показывает подтверждение только без ошибок.
   function handleFeedbackSubmit(event) {
     event.preventDefault();
+    elements.feedbackStatus.hidden = true;
+
+    const validationResults = [
+      { isValid: validateFeedbackName(), field: elements.feedbackName },
+      { isValid: validateFeedbackEmail(), field: elements.feedbackEmail },
+      { isValid: validateFeedbackPhone(), field: elements.feedbackPhone },
+      { isValid: validateFeedbackMessage(), field: elements.feedbackMessage }
+    ];
+    const firstInvalidField = validationResults.find(function (result) {
+      return !result.isValid;
+    });
+
+    if (firstInvalidField) {
+      firstInvalidField.field.focus();
+      return;
+    }
+
     elements.feedbackForm.reset();
     elements.feedbackStatus.hidden = false;
   }
@@ -2492,6 +2672,7 @@
     elements.nextTip.addEventListener("click", showNextTip);
     elements.aboutToggle.addEventListener("click", toggleAboutSection);
     elements.feedbackForm.addEventListener("submit", handleFeedbackSubmit);
+    elements.feedbackPhone.addEventListener("input", formatFeedbackPhone);
     elements.viewButtons.forEach(function (button) {
       button.addEventListener("click", function () {
         showView(button.dataset.viewTarget);
