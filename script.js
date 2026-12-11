@@ -71,6 +71,8 @@
     importActionHelp: document.querySelector("#import-action-help"),
     aboutToggle: document.querySelector("#about-toggle"),
     aboutContent: document.querySelector("#about-content"),
+    feedbackForm: document.querySelector("#feedback-form"),
+    feedbackStatus: document.querySelector("#feedback-status"),
     clearDate: document.querySelector("#clear-date"),
     clearDateError: document.querySelector("#clear-date-error"),
     clearDateButton: document.querySelector("#clear-date-button"),
@@ -130,6 +132,13 @@
       elements.aboutToggle.textContent = "Свернуть";
       elements.aboutToggle.setAttribute("aria-expanded", "true");
     }
+  }
+
+  // Показывает подтверждение обратной связи и очищает поля формы.
+  function handleFeedbackSubmit(event) {
+    event.preventDefault();
+    elements.feedbackForm.reset();
+    elements.feedbackStatus.hidden = false;
   }
 
   function showView(viewName) {
@@ -2482,6 +2491,7 @@
     showGreeting();
     elements.nextTip.addEventListener("click", showNextTip);
     elements.aboutToggle.addEventListener("click", toggleAboutSection);
+    elements.feedbackForm.addEventListener("submit", handleFeedbackSubmit);
     elements.viewButtons.forEach(function (button) {
       button.addEventListener("click", function () {
         showView(button.dataset.viewTarget);

@@ -433,6 +433,36 @@
     </section>
     </main>
 
+    <section class="panel feedback-panel mt-6 overflow-hidden rounded-md3-md border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 md:rounded-md3-lg md:p-8" aria-labelledby="feedback-title">
+      <div class="section-heading compact-heading">
+        <div>
+          <p class="step-label mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Связь</p>
+          <h2 class="m-0 text-title font-bold" id="feedback-title">Обратная связь</h2>
+        </div>
+      </div>
+
+      <form class="grid max-w-2xl gap-4" id="feedback-form">
+        <label class="flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="feedback-name">
+          <span>Имя</span>
+          <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-name" type="text">
+        </label>
+        <label class="flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="feedback-email">
+          <span>E-mail</span>
+          <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-email" type="email">
+        </label>
+        <label class="flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="feedback-phone">
+          <span>Номер</span>
+          <input class="min-h-12 w-full rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-phone" type="tel">
+        </label>
+        <label class="flex min-w-0 flex-col gap-2 text-label font-bold text-on-surface" for="feedback-message">
+          <span>Сообщение</span>
+          <textarea class="min-h-28 w-full resize-y rounded-md3-sm border border-outline bg-surface px-3 py-2 text-on-surface outline-none transition-colors hover:border-primary focus:border-primary focus:outline-2 focus:outline-offset-2 focus:outline-primary" id="feedback-message" rows="4"></textarea>
+        </label>
+        <button class="min-h-12 w-full cursor-pointer rounded-md3-sm border border-transparent bg-primary px-4 py-2 text-label font-bold text-on-primary transition-colors hover:bg-on-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-fit" type="submit">Отправить</button>
+        <p class="m-0 rounded-md3-sm bg-success-container px-4 py-3 font-semibold text-on-success-container" id="feedback-status" role="status" aria-live="polite" hidden>Спасибо, сообщение получено</p>
+      </form>
+    </section>
+
     <footer class="visually-hidden sr-only">Данные планировщика хранятся только в этом браузере.</footer>
   </div>
 
