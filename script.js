@@ -278,6 +278,12 @@
     elements.feedbackPhone.value = formattedValue;
   }
 
+  // Форматирует и сразу проверяет номер телефона при вводе.
+  function handleFeedbackPhoneInput() {
+    formatFeedbackPhone();
+    validateFeedbackPhone();
+  }
+
   // Проверяет длину сообщения в форме обратной связи.
   function validateFeedbackMessage() {
     const value = elements.feedbackMessage.value;
@@ -2672,7 +2678,10 @@
     elements.nextTip.addEventListener("click", showNextTip);
     elements.aboutToggle.addEventListener("click", toggleAboutSection);
     elements.feedbackForm.addEventListener("submit", handleFeedbackSubmit);
-    elements.feedbackPhone.addEventListener("input", formatFeedbackPhone);
+    elements.feedbackName.addEventListener("input", validateFeedbackName);
+    elements.feedbackEmail.addEventListener("input", validateFeedbackEmail);
+    elements.feedbackPhone.addEventListener("input", handleFeedbackPhoneInput);
+    elements.feedbackMessage.addEventListener("input", validateFeedbackMessage);
     elements.viewButtons.forEach(function (button) {
       button.addEventListener("click", function () {
         showView(button.dataset.viewTarget);
