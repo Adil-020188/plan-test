@@ -4,7 +4,10 @@ import { Button } from './components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './components/ui/card'
 import { Input } from './components/ui/input'
 import { Label } from './components/ui/label'
+import ClearDataCard from './components/ClearDataCard'
 import DayVolumeCard from './components/DayVolumeCard'
+import ForecastCard from './components/ForecastCard'
+import ImportCard from './components/ImportCard'
 import ProjectCard from './components/ProjectCard'
 import TariffCard from './components/TariffCard'
 
@@ -48,6 +51,7 @@ function readPlannerState() {
     selectedMonth: currentMonthValue(),
     records: {},
     monthlyTariffs: {},
+    forecasts: {},
   }
 
   try {
@@ -80,6 +84,7 @@ function readPlannerState() {
       selectedMonth: typeof saved.analyticsMonth === 'string' ? saved.analyticsMonth : fallback.selectedMonth,
       records,
       monthlyTariffs,
+      forecasts: saved.forecasts && typeof saved.forecasts === 'object' ? saved.forecasts : {},
     }
   } catch {
     return fallback
@@ -144,6 +149,20 @@ function summarizeMonth(records, month) {
   return { currentTotal, previousTotal, completeDays, thresholdDays, dayCount }
 }
 
+function addDays(dateValue, days) {
+  const date = new Date(`${dateValue}T00:00:00`)
+  date.setDate(date.getDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
+function previousCalendarDate(dateValue) {
+  const date = new Date(`${dateValue}T00:00:00`)
+  const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+  const previousMonth = previousMonthValue(month)
+  const day = date.getDate()
+  return day <= daysInMonth(previousMonth) ? dateForMonthDay(previousMonth, day) : null
+}
+
 function App() {
   const [plannerState, setPlannerState] = useState(readPlannerState)
   const [volumeDrafts, setVolumeDrafts] = useState({})
@@ -151,7 +170,7 @@ function App() {
   const [tariffDrafts, setTariffDrafts] = useState({})
   const [tariffErrors, setTariffErrors] = useState({})
 
-  const { activeView, selectedMonth, records, monthlyTariffs } = plannerState
+  const { activeView, selectedMonth, records, monthlyTariffs, forecasts } = plannerState
   const previousMonth = previousMonthValue(selectedMonth)
   const summary = useMemo(() => summarizeMonth(records, selectedMonth), [records, selectedMonth])
   const currentTariff = monthlyTariffs[selectedMonth] ?? emptyTariff()
@@ -170,8 +189,9 @@ function App() {
       analyticsMonth: selectedMonth,
       records,
       monthlyTariffs,
+      forecasts,
     }))
-  }, [activeView, selectedMonth, records, monthlyTariffs])
+  }, [activeView, selectedMonth, records, monthlyTariffs, forecasts])
 
   function updatePlannerState(updater) {
     setPlannerState((state) => updater(state))
@@ -243,6 +263,66 @@ function App() {
         [month]: { ...(state.monthlyTariffs[month] ?? emptyTariff()), [field]: value },
       },
     }))
+  }
+
+  function handleImport(importedRecords) {
+    const latestMonth = importedRecords.map((record) => record.date.slice(0, 7)).sort().at(-1)
+    updatePlannerState((state) => {
+      const nextRecords = { ...state.records }
+      importedRecords.forEach(({ date, hour, volume }) => {
+        const record = nextRecords[date] ?? createEmptyRecord()
+        const volumes = [...record.volumes]
+        volumes[hour] = volume
+        nextRecords[date] = { volumes }
+      })
+      return { ...state, records: nextRecords, selectedMonth: latestMonth ?? state.selectedMonth }
+    })
+  }
+
+  function handleClearDate(date) {
+    updatePlannerState((state) => {
+      const nextRecords = { ...state.records }
+      delete nextRecords[date]
+      return { ...state, records: nextRecords }
+    })
+  }
+
+  function handleClearMonth(month) {
+    updatePlannerState((state) => {
+      const nextRecords = Object.fromEntries(Object.entries(state.records).filter(([date]) => !date.startsWith(month)))
+      return { ...state, records: nextRecords }
+    })
+  }
+
+  function handleForecastCalculate() {
+    const dates = Object.keys(records).filter((date) => date.startsWith(selectedMonth) && summarizeDate(records, date).hasData).sort()
+    const latestDate = dates.at(-1)
+    if (!latestDate) return
+    const hours = Array.from({ length: HOUR_COUNT }, (_, hour) => {
+      const source = { pairCount: 0, previousSum: 0, currentSum: 0, currentCount: 0, currentAllSum: 0 }
+      for (let day = 1; day <= Number(latestDate.slice(8, 10)); day += 1) {
+        const currentDate = dateForMonthDay(selectedMonth, day)
+        const previousDate = previousCalendarDate(currentDate)
+        const current = records[currentDate]?.volumes[hour]
+        const previous = previousDate ? records[previousDate]?.volumes[hour] : null
+        if (typeof current === 'number') { source.currentCount += 1; source.currentAllSum += current }
+        if (typeof current === 'number' && typeof previous === 'number') { source.pairCount += 1; source.previousSum += previous; source.currentSum += current }
+      }
+      return source
+    })
+    const days = [2, 3].map((offset) => {
+      const date = addDays(latestDate, offset)
+      const baseDate = previousCalendarDate(date)
+      const values = hours.map((source, hour) => {
+        const coefficient = source.pairCount > 0 && source.previousSum > 0 ? source.currentSum / source.previousSum : null
+        const base = baseDate ? records[baseDate]?.volumes[hour] : null
+        const average = source.currentCount > 0 ? source.currentAllSum / source.currentCount : null
+        const value = base !== null && base !== undefined && coefficient !== null ? base * coefficient : average ?? 0
+        return Number((Number.isFinite(value) && value >= 0 ? value : 0).toFixed(2))
+      })
+      return { date, values }
+    })
+    updatePlannerState((state) => ({ ...state, forecasts: { ...state.forecasts, [selectedMonth]: { latestDate, days } } }))
   }
 
   const summaryCards = [
@@ -337,6 +417,9 @@ function App() {
                 <TariffCard month={selectedMonth} label="Текущий месяц" tariff={currentTariff} drafts={tariffDrafts} errors={tariffErrors} onChange={handleTariffChange} />
               </CardContent>
             </Card>
+            <ImportCard onImport={handleImport} />
+            <ClearDataCard currentMonth={selectedMonth} previousMonth={previousMonth} onClearDate={handleClearDate} onClearMonth={handleClearMonth} />
+            <ForecastCard result={forecasts[selectedMonth]} canCalculate={Object.keys(records).some((date) => date.startsWith(selectedMonth) && summarizeDate(records, date).hasData)} onCalculate={handleForecastCalculate} />
           </section>
         )}
       </div>
