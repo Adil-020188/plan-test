@@ -1,12 +1,16 @@
+import { Card, CardContent } from './ui/card'
+
 function ProjectCard({ title, value, unit, description }) {
   return (
-    <article className="min-h-44 rounded-md3-lg border border-outline-variant bg-surface p-5 shadow-level-1">
-      <p className="m-0 text-label font-bold tracking-[0.06em] text-primary uppercase">{title}</p>
-      <p className="mt-5 mb-0 text-3xl font-bold tabular-nums text-on-surface">
-        {value} <span className="text-base font-semibold text-on-surface-variant">{unit}</span>
-      </p>
-      <p className="mt-3 mb-0 text-body text-on-surface-variant">{description}</p>
-    </article>
+    <Card className="min-h-36 border-outline-variant bg-surface-container shadow-none">
+      <CardContent className="p-4">
+        <p className="m-0 text-label font-bold text-on-surface-variant">{title}</p>
+        <p className="mt-3 mb-0 text-xl font-bold tabular-nums">
+          {value} <span className="text-sm font-semibold text-on-surface-variant">{unit}</span>
+        </p>
+        <p className="mt-2 mb-0 text-sm text-on-surface-variant">{description}</p>
+      </CardContent>
+    </Card>
   )
 }
 
