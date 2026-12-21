@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import ProjectCard from './components/ProjectCard'
 
 const summaryCards = [
@@ -25,6 +26,8 @@ const summaryCards = [
 ]
 
 function App() {
+  const [isPlanVisible, setIsPlanVisible] = useState(true)
+
   return (
     <main className="min-h-screen bg-surface-container px-4 py-8 font-sans text-on-surface sm:px-8 md:px-12">
       <section className="mx-auto max-w-6xl">
@@ -36,17 +39,27 @@ function App() {
           Краткая сводка объёмов и стоимости покупки электрической энергии на ближайшие сутки.
         </p>
 
-        <section className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3" aria-label="Сводка планировщика">
-          {summaryCards.map((card) => (
-            <ProjectCard
-              key={card.id}
-              title={card.title}
-              value={card.value}
-              unit={card.unit}
-              description={card.description}
-            />
-          ))}
-        </section>
+        <button
+          type="button"
+          className="mt-8 min-h-11 rounded-lg bg-primary px-4 py-2 text-label font-bold text-on-primary"
+          onClick={() => setIsPlanVisible((visible) => !visible)}
+        >
+          {isPlanVisible ? 'Скрыть план, тариф, стоимость' : 'Показать план, тариф, стоимость'}
+        </button>
+
+        {isPlanVisible && (
+          <section className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3" aria-label="Сводка планировщика">
+            {summaryCards.map((card) => (
+              <ProjectCard
+                key={card.id}
+                title={card.title}
+                value={card.value}
+                unit={card.unit}
+                description={card.description}
+              />
+            ))}
+          </section>
+        )}
       </section>
     </main>
   )
