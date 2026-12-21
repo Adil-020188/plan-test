@@ -9,7 +9,7 @@ function ForecastCard({ result, canCalculate, onCalculate }) {
         <p className={`m-0 rounded-lg px-4 py-3 font-semibold ${canCalculate ? 'bg-primary-container text-on-primary-container' : 'bg-destructive/10 text-destructive'}`} role="status">
           {canCalculate ? 'Пустые часы будут рассчитаны как 0 кВт*ч.' : 'Для прогноза нужны сохранённые почасовые объёмы текущего месяца.'}
         </p>
-        <Button type="button" className="min-h-11 w-full sm:w-fit" disabled={!canCalculate} onClick={onCalculate}>Рассчитать прогноз</Button>
+        <Button type="button" size="xl" className="min-h-11 w-full sm:w-fit" disabled={!canCalculate} onClick={onCalculate}>Рассчитать прогноз</Button>
         {result && <div className="grid gap-4" aria-label="Результаты прогноза">
           <p className="m-0 font-semibold text-green-700">Прогноз рассчитан и сохранён.</p>
           <div className="grid gap-4 md:grid-cols-2">
