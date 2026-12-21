@@ -4,8 +4,10 @@ import { Button } from './components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './components/ui/card'
 import { Input } from './components/ui/input'
 import { Label } from './components/ui/label'
+import AboutCard from './components/AboutCard'
 import ClearDataCard from './components/ClearDataCard'
 import DayVolumeCard from './components/DayVolumeCard'
+import FeedbackCard from './components/FeedbackCard'
 import ForecastCard from './components/ForecastCard'
 import ImportCard from './components/ImportCard'
 import ProjectCard from './components/ProjectCard'
@@ -422,6 +424,8 @@ function App() {
             <ForecastCard result={forecasts[selectedMonth]} canCalculate={Object.keys(records).some((date) => date.startsWith(selectedMonth) && summarizeDate(records, date).hasData)} onCalculate={handleForecastCalculate} />
           </section>
         )}
+        <AboutCard />
+        <FeedbackCard />
       </div>
     </main>
   )
