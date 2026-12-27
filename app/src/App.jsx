@@ -152,9 +152,10 @@ function summarizeMonth(records, month) {
   return { currentTotal, previousTotal, completeDays, thresholdDays, dayCount }
 }
 
+// Прибавляет календарные дни без сдвига из-за местного часового пояса.
 function addDays(dateValue, days) {
-  const date = new Date(`${dateValue}T00:00:00`)
-  date.setDate(date.getDate() + days)
+  const date = new Date(`${dateValue}T00:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + days)
   return date.toISOString().slice(0, 10)
 }
 
