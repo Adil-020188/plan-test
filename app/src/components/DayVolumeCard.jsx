@@ -33,9 +33,15 @@ function DayVolumeCard({ date, previousDate, previousAvailable, volumes, previou
 
           return (
             <div key={currentKey} className="grid grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1fr)_5rem] items-start gap-2">
-              <Label htmlFor={currentKey} className="pt-3 text-xs text-on-surface-variant">{label}</Label>
+              <Label htmlFor={currentKey} className="pt-3 text-xs text-on-surface-variant">
+                {label}
+                <span className="sr-only">, текущий месяц, {date}, объём в кВт*ч</span>
+              </Label>
               {previousAvailable ? (
                 <div className="grid gap-1">
+                  <label htmlFor={previousKey} className="sr-only">
+                    {label}, предыдущий месяц, {previousDate}, объём в кВт*ч
+                  </label>
                   <Input id={previousKey} type="number" min="0" step="any" inputMode="decimal" value={drafts[previousKey] ?? (previousValue ?? '')} onChange={(event) => onVolumeChange(previousDate, hour, event.target.value)} aria-invalid={Boolean(errors[previousKey])} className="min-h-11" />
                   {errors[previousKey] && <p className="m-0 text-xs font-semibold text-destructive">{errors[previousKey]}</p>}
                 </div>
