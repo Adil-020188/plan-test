@@ -28,8 +28,9 @@ function parseHour(value) {
   return start >= 0 && start <= 23 && end === (start + 1) % 24 ? start : null
 }
 
-function parseVolume(value) {
-  const number = Number(String(value ?? '').trim().replace(',', '.'))
+// Проверяет числовое значение заполненной ячейки объёма.
+function parseVolume(text) {
+  const number = Number(text.replace(',', '.'))
   return Number.isFinite(number) && number >= 0 ? number : null
 }
 
@@ -50,7 +51,12 @@ function validateSheet(sheet) {
   sheet.rows.filter((row) => row.rowNumber > 1).forEach((row) => {
     const date = parseDate(row.cells[dateIndex])
     const hour = parseHour(row.cells[hourIndex])
-    const volume = parseVolume(row.cells[volumeIndex])
+    const volumeText = String(row.cells[volumeIndex] ?? '').trim()
+    if (volumeText === '') {
+      errors.push(`Строка ${row.rowNumber}: заполните объём`)
+      return
+    }
+    const volume = parseVolume(volumeText)
     if (!date || hour === null || volume === null) {
       errors.push(`Строка ${row.rowNumber}: проверьте дату, час от 0 до 23 и объём не меньше нуля`)
       return
