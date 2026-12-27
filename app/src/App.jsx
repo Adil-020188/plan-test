@@ -167,6 +167,26 @@ function previousCalendarDate(dateValue) {
   return day <= daysInMonth(previousMonth) ? dateForMonthDay(previousMonth, day) : null
 }
 
+// Проверяет изменения фактов месяца, пар для сравнения и базы прогнозных дней.
+function forecastInputsChanged(month, forecast, before, after) {
+  const dates = new Set([...Object.keys(before), ...Object.keys(after)])
+  const baseDates = forecast.days.map((day) => previousCalendarDate(day.date))
+  const previousMonth = previousMonthValue(month)
+  for (const date of dates) {
+    if (before[date] === after[date]) continue
+    const isSource = date.startsWith(month) || baseDates.includes(date)
+    if (!isSource && !date.startsWith(previousMonth)) continue
+    const currentDate = month + date.slice(7)
+    for (let hour = 0; hour < HOUR_COUNT; hour += 1) {
+      const oldValue = before[date]?.volumes[hour] ?? null
+      const newValue = after[date]?.volumes[hour] ?? null
+      if (oldValue === newValue) continue
+      if (isSource || typeof before[currentDate]?.volumes[hour] === 'number') return true
+    }
+  }
+  return false
+}
+
 function App() {
   const [plannerState, setPlannerState] = useState(readPlannerState)
   const [volumeDrafts, setVolumeDrafts] = useState({})
@@ -197,8 +217,20 @@ function App() {
     }))
   }, [activeView, selectedMonth, records, monthlyTariffs, forecasts])
 
+  // При изменении объёмов отмечает затронутые прогнозы без пересчёта.
   function updatePlannerState(updater) {
-    setPlannerState((state) => updater(state))
+    setPlannerState((state) => {
+      const next = updater(state)
+      if (state.records === next.records) return next
+      const forecasts = { ...next.forecasts }
+      for (const [month, forecast] of Object.entries(forecasts)) {
+        if (!forecast?.stale && Array.isArray(forecast?.days)
+          && forecastInputsChanged(month, forecast, state.records, next.records)) {
+          forecasts[month] = { ...forecast, stale: true }
+        }
+      }
+      return { ...next, forecasts }
+    })
   }
 
   function handleMonthChange(event) {

@@ -11,7 +11,9 @@ function ForecastCard({ result, canCalculate, onCalculate }) {
         </p>
         <Button type="button" size="xl" className="min-h-11 w-full sm:w-fit" disabled={!canCalculate} onClick={onCalculate}>Рассчитать прогноз</Button>
         {result && <div className="grid gap-4" aria-label="Результаты прогноза">
-          <p className="m-0 font-semibold text-green-700">Прогноз рассчитан и сохранён.</p>
+          <p role="status" className={`m-0 font-semibold ${result.stale ? 'text-destructive' : 'text-green-700'}`}>
+            {result.stale ? 'Данные изменились — рассчитайте прогноз снова' : 'Прогноз рассчитан и сохранён.'}
+          </p>
           <div className="grid gap-4 md:grid-cols-2">
             {result.days.map((day) => (
               <Card key={day.date} className="border-outline-variant bg-surface-container shadow-none">
