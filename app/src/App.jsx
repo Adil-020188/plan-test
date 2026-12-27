@@ -325,7 +325,20 @@ function App() {
     })
   }
 
+  // Убирает ручной ввод и ошибки только за очищенную дату или месяц.
+  function clearVolumeFields(period) {
+    // Оставляет поля за пределами выбранного периода.
+    function keepOtherPeriods(fields) {
+      return Object.fromEntries(Object.entries(fields).filter(([key]) => !key.startsWith(`${period}-`)))
+    }
+
+    setVolumeDrafts(keepOtherPeriods)
+    setVolumeErrors(keepOtherPeriods)
+  }
+
+  // Очищает почасовые поля и сохранённые объёмы выбранного дня.
   function handleClearDate(date) {
+    clearVolumeFields(date)
     updatePlannerState((state) => {
       const nextRecords = { ...state.records }
       delete nextRecords[date]
@@ -333,7 +346,9 @@ function App() {
     })
   }
 
+  // Очищает почасовые поля и сохранённые объёмы выбранного месяца.
   function handleClearMonth(month) {
+    clearVolumeFields(month)
     updatePlannerState((state) => {
       const nextRecords = Object.fromEntries(Object.entries(state.records).filter(([date]) => !date.startsWith(month)))
       return { ...state, records: nextRecords }
