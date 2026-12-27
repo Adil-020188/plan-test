@@ -21,6 +21,7 @@
   const MAX_RATE_INPUT_LENGTH = 30;
 
   const elements = {
+    viewTitle: document.querySelector("#view-title"),
     viewButtons: Array.from(document.querySelectorAll("[data-view-target]")),
     views: Array.from(document.querySelectorAll("[data-view]")),
     greeting: document.querySelector("#greeting"),
@@ -340,6 +341,9 @@
 
     elements.viewButtons.forEach(function (button) {
       const isActive = button.dataset.viewTarget === safeView;
+      if (isActive) {
+        elements.viewTitle.textContent = button.textContent.trim();
+      }
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
     });
@@ -792,9 +796,9 @@
       ? (difference / previous.total) * 100
       : null;
 
-    setDayMetric(card, "previous-total", previous.hasData ? formatNumber(previous.total, DISPLAY_VOLUME_DECIMALS) : "—", null);
-    setDayMetric(card, "current-total", current.hasData ? formatNumber(current.total, DISPLAY_VOLUME_DECIMALS) : "—", null);
-    setDayMetric(card, "difference", difference === null ? "—" : formatSignedNumber(difference, DISPLAY_VOLUME_DECIMALS), difference);
+    setDayMetric(card, "previous-total", previous.hasData ? formatNumber(previous.total, DISPLAY_VOLUME_DECIMALS) + " кВт*ч" : "—", null);
+    setDayMetric(card, "current-total", current.hasData ? formatNumber(current.total, DISPLAY_VOLUME_DECIMALS) + " кВт*ч" : "—", null);
+    setDayMetric(card, "difference", difference === null ? "—" : formatSignedNumber(difference, DISPLAY_VOLUME_DECIMALS) + " кВт*ч", difference);
     setDayMetric(card, "percent", percent === null ? "—" : formatSignedNumber(percent, 2) + "%", percent);
     setDayMetric(card, "filled", current.filled + " из " + HOUR_COUNT, null);
   }
