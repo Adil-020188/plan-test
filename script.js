@@ -1457,7 +1457,7 @@
     card.className = "day-card group overflow-hidden rounded-md3-md border border-outline-variant bg-surface";
     card.dataset.currentDate = currentDate;
     card.dataset.previousDate = previousDate || "";
-    toggle.className = "day-summary grid min-h-[72px] w-full cursor-pointer grid-cols-[24px_minmax(180px,1.4fr)_minmax(0,3fr)] items-center gap-3 rounded-none border-0 bg-transparent px-4 py-3 text-left text-on-surface hover:bg-primary-container focus-visible:relative focus-visible:z-[1] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary max-[760px]:grid-cols-[20px_minmax(0,1fr)]";
+    toggle.className = "day-summary grid min-h-[72px] w-full cursor-pointer grid-cols-[24px_minmax(180px,1.4fr)_minmax(0,3fr)] items-center gap-3 rounded-none border-0 bg-transparent px-4 py-3 text-left text-on-surface hover:bg-primary-container focus-visible:relative focus-visible:z-[1] focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary max-[900px]:grid-cols-[20px_minmax(0,1fr)]";
     toggle.type = "button";
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-controls", detailsId);
@@ -1469,7 +1469,7 @@
     dateLabel.textContent = formatDate(currentDate);
     comparisonLabel.className = "day-summary-comparison mt-[3px] block text-[0.8125rem] text-on-surface-variant";
     comparisonLabel.textContent = "Сравнение: " + (previousDate ? formatDate(previousDate) : "—");
-    values.className = "day-summary-values grid grid-cols-5 gap-2 max-[760px]:col-start-2 max-[760px]:grid-cols-2 max-[760px]:gap-x-[14px] max-[760px]:gap-y-[10px]";
+    values.className = "day-summary-values grid grid-cols-5 gap-2 max-[900px]:col-start-2 max-[760px]:grid-cols-2 max-[760px]:gap-x-[14px] max-[760px]:gap-y-[10px]";
     values.appendChild(createDayMetric("Предыдущий", "previous-total"));
     values.appendChild(createDayMetric("Текущий", "current-total"));
     values.appendChild(createDayMetric("Разница", "difference"));
