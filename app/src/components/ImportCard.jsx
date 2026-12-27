@@ -5,16 +5,21 @@ import { Input } from './ui/input'
 import { Label } from './ui/label'
 import { readFirstXlsxSheet } from '../lib/xlsx'
 
+// Проверяет существование даты Excel или текстовой даты по календарю.
 function parseDate(value) {
   if (typeof value === 'number' && Number.isInteger(value)) {
-    const date = new Date(Date.UTC(1899, 11, 30 + value))
+    // В календаре Excel номер 60 обозначает несуществующее 29 февраля 1900 года.
+    if (value < 1 || value === 60 || value > 2958465) return null
+    const date = new Date(Date.UTC(1899, 11, (value < 60 ? 31 : 30) + value))
     return date.toISOString().slice(0, 10)
   }
   const text = String(value ?? '').trim()
   const local = text.match(/^(\d{2})[.](\d{2})[.](\d{4})$/)
-  if (local) return `${local[3]}-${local[2]}-${local[1]}`
-  const iso = text.match(/^(\d{4}-\d{2}-\d{2})/)
-  return iso ? iso[1] : null
+  const iso = local ? `${local[3]}-${local[2]}-${local[1]}` : text
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || iso.startsWith('0000-')) return null
+  const date = new Date(`${iso}T00:00:00Z`)
+  if (Number.isNaN(date.getTime())) return null
+  return date.toISOString().slice(0, 10) === iso ? iso : null
 }
 
 function parseHour(value) {
@@ -50,6 +55,10 @@ function validateSheet(sheet) {
   const records = []
   sheet.rows.filter((row) => row.rowNumber > 1).forEach((row) => {
     const date = parseDate(row.cells[dateIndex])
+    if (date === null) {
+      errors.push(`Строка ${row.rowNumber}: укажите существующую дату`)
+      return
+    }
     const hour = parseHour(row.cells[hourIndex])
     const volumeText = String(row.cells[volumeIndex] ?? '').trim()
     if (volumeText === '') {
@@ -57,7 +66,7 @@ function validateSheet(sheet) {
       return
     }
     const volume = parseVolume(volumeText)
-    if (!date || hour === null || volume === null) {
+    if (hour === null || volume === null) {
       errors.push(`Строка ${row.rowNumber}: проверьте дату, час от 0 до 23 и объём не меньше нуля`)
       return
     }
