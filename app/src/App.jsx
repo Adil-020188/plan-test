@@ -301,7 +301,17 @@ function App() {
     }))
   }
 
+  // Загружает объёмы и обновляет поля только для часов из файла.
   function handleImport(importedRecords) {
+    const importedKeys = new Set(importedRecords.map(({ date, hour }) => `${date}-${hour}`))
+
+    // Оставляет ручной ввод или ошибки для часов, которых нет в файле.
+    function keepUnchangedHours(fields) {
+      return Object.fromEntries(Object.entries(fields).filter(([key]) => !importedKeys.has(key)))
+    }
+
+    setVolumeDrafts(keepUnchangedHours)
+    setVolumeErrors(keepUnchangedHours)
     const latestMonth = importedRecords.map((record) => record.date.slice(0, 7)).sort().at(-1)
     updatePlannerState((state) => {
       const nextRecords = { ...state.records }
