@@ -255,6 +255,10 @@ function App() {
     }
 
     const value = parseDecimal(rawValue)
+    if (value !== null && value > Number.MAX_SAFE_INTEGER) {
+      setVolumeErrors((errors) => ({ ...errors, [key]: 'Слишком большой объём' }))
+      return
+    }
     if (value === null) {
       setVolumeErrors((errors) => ({ ...errors, [key]: 'Введите число не меньше нуля' }))
       return
