@@ -6,6 +6,7 @@ import { Input } from './components/ui/input'
 import { Label } from './components/ui/label'
 import AboutCard from './components/AboutCard'
 import ClearDataCard from './components/ClearDataCard'
+import DatabaseStatus from './components/DatabaseStatus'
 import DayVolumeCard from './components/DayVolumeCard'
 import FeedbackCard from './components/FeedbackCard'
 import ForecastCard from './components/ForecastCard'
@@ -341,6 +342,7 @@ function App() {
           <p className="mb-2 text-label font-bold tracking-[0.06em] text-primary uppercase">Планировщик электроэнергии</p>
           <h1 className="m-0 text-display font-bold">Планирование потребления</h1>
           <p className="mt-3 mb-0 text-body text-on-surface-variant">Планирование покупки электроэнергии на ближайшие сутки.</p>
+          <DatabaseStatus />
         </header>
 
         <nav className="mb-6 flex w-full gap-2 rounded-md3-lg border border-outline-variant bg-surface p-2 shadow-level-1 sm:w-fit" aria-label="Разделы планировщика">
